@@ -128,6 +128,12 @@ and a `data-aff` hook:
 Replace `href="#"` with your tracked URL. The affiliate disclosure line sits directly under
 the cards in both `index.html` and this README's design notes — keep it.
 
+**Current state (2026-12-10):** only Creative Fabrica is live, with the tracked link
+`https://www.creativefabrica.com/ref/30789207/`. The five cards that still had `href="#"`
+(Canva Pro, Printify, Printful, Book Bolt, Gumroad) are kept in `index.html` inside an HTML
+comment marked `HIDDEN 2026-12-10` in `#resources`, so they render nowhere. To bring one back,
+put its tracked URL in place of `#` and remove the comment markers around it.
+
 Good programmes for this audience: Creative Fabrica, Canva, Printify, Printful, Book Bolt,
 Gumroad, Placeit, EverBee/eRank for Etsy research.
 
