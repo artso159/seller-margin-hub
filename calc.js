@@ -752,7 +752,7 @@
       most: { label: 'Most categories', rate: 0.15, closing: 0 },
       electronics: { label: 'Consumer electronics & computers', rate: 0.08, closing: 0 },
       automotive: { label: 'Automotive & industrial', rate: 0.12, closing: 0 },
-      clothing: { label: 'Clothing & accessories (over $20)', rate: 0.17, closing: 0 },
+      clothing: { label: 'Clothing & accessories (5/10/17%)', rate: 0.17, bands: true, closing: 0 },
       media: { label: 'Books, music, video', rate: 0.15, closing: 1.8 },
       accessories: { label: 'Amazon Device Accessories', rate: 0.45, closing: 0 }
     },
@@ -823,6 +823,14 @@
     };
   }
 
+  /* Clothing is banded on the whole price: 5% to $15, 10% to $20, 17% above. */
+  function fbaReferral(price, cat) {
+    if (!(price > 0)) return 0;
+    var rate = cat.rate;
+    if (cat.bands) rate = price <= 15 ? 0.05 : price <= 20 ? 0.10 : 0.17;
+    return Math.max(price * rate, FBA.REFERRAL_MIN);
+  }
+
   function calcFba(input) {
     var cat = FBA.CATEGORIES[input.category] || FBA.CATEGORIES.most;
     var o = {
@@ -839,7 +847,7 @@
       orders: clamp0(num(input.orders))
     };
     var fulfill = fbaFulfillment(o);
-    var referral = o.price > 0 ? Math.max(o.price * cat.rate, FBA.REFERRAL_MIN) : 0;
+    var referral = fbaReferral(o.price, cat);
     var fulfillment = round2(fulfill.base * (o.surcharge ? 1 + FBA.SURCHARGE : 1));
     var closing = cat.closing;
     var planFee = o.plan === 'individual'
@@ -881,7 +889,7 @@
       weightOz: o.weightOz,
       category: o.category,
       categoryLabel: cat.label,
-      referralRate: cat.rate,
+      referralRate: o.price > 0 ? referral / o.price : cat.rate,
       referral: referral,
       fulfillmentBase: fulfill.base,
       fulfillment: fulfillment,
@@ -912,7 +920,7 @@
   function fbaNetAt(price, o) {
     var cat = FBA.CATEGORIES[o.category] || FBA.CATEGORIES.most;
     var fulfill = fbaFulfillment({ size: o.size, weightOz: o.weightOz, price: price, peak: o.peak });
-    var referral = price > 0 ? Math.max(price * cat.rate, FBA.REFERRAL_MIN) : 0;
+    var referral = fbaReferral(price, cat);
     var fulfillment = round2(fulfill.base * (o.surcharge ? 1 + FBA.SURCHARGE : 1));
     var planFee = o.plan === 'individual'
       ? FBA.INDIVIDUAL_PER_ITEM

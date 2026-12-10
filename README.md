@@ -220,7 +220,8 @@ Printing cost = fixed cost + (page count × per-page cost), per the US table:
 ### Amazon FBA (US, standard size, 2026 card)
 
 - Referral fee = category rate × sale price, minimum $0.30 (15% most categories, 8% electronics,
-  12% automotive/industrial, 17% clothing, 45% device accessories; media adds a $1.80 closing fee).
+  12% automotive/industrial, 5%/10%/17% clothing by price band, 45% device accessories; media adds
+  a $1.80 closing fee).
 - Fulfillment fee = the 2026 standard-size cell for size tier, shipping-weight band and price band
   (under $10 / $10–$50 / over $50); above 48 oz large standard adds $0.08 per started 4 oz.
 - Fuel and logistics surcharge: 3.5% on the fulfillment fee since 17 April 2026 (toggle).
