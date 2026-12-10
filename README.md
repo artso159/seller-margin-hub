@@ -1,12 +1,16 @@
 # Seller Margin Hub
 
 Free, fee-accurate profit calculators for online sellers — no sign-up, no build step, no
-backend. Five static pages: a hub with three calculators and one dedicated page per platform.
+backend. Eight static pages: a hub with three calculators and one dedicated page per platform or
+question.
 
 | Page | What it answers |
 | --- | --- |
 | **`index.html`** (hub) | Etsy fees, KDP royalties and POD margin/ROAS in one place, with the fee-sources table and the seller FAQ. |
 | **`etsy-fee-calculator.html`** | What Etsy takes (listing, 6.5% transaction, 3% + $0.25 processing, Offsite Ads) and what you keep after COGS and postage, plus the break-even price. |
+| **`ebay-fee-calculator.html`** | The 13.6% / 15.3% / 13.25% / 8% final value fee by category, the $0.30–$0.40 per-order fee, insertion and Promoted Listings, with break-even price and max ad rate. |
+| **`amazon-fba-calculator.html`** | Referral fee, the 2026 US fulfillment card by size/weight/price band, the 3.5% fuel surcharge, peak rates, storage and profit per unit. |
+| **`roas-break-even-calculator.html`** | Margin before ads, break-even ROAS, target-profit ROAS, max CPA and monthly profit at any ROAS. |
 | **`kdp-royalty-calculator.html`** | Printing cost by trim/page count/ink, the 50% or 60% royalty band, profit after ACOS or CPC ads, and the full US printing-cost table. |
 | **`shopify-fee-calculator.html`** | Card rates by plan, the 30¢ per-order fee, third-party gateway costs, subscription per order and a plan comparison. |
 | **`tiktok-shop-fee-calculator.html`** | The 6% / 5% referral fee, affiliate commission, fulfilment cost and the maximum commission your margin can carry. |
@@ -22,13 +26,16 @@ that puts a plain-text summary of the numbers on the clipboard.
 seller-margin-hub/
 ├── index.html                   # hub: three calculators, sources, FAQ, links to the tool pages
 ├── etsy-fee-calculator.html     # dedicated Etsy page
+├── ebay-fee-calculator.html     # dedicated eBay page
+├── amazon-fba-calculator.html   # dedicated Amazon FBA page + fulfillment table
+├── roas-break-even-calculator.html
 ├── kdp-royalty-calculator.html  # dedicated KDP page + printing-cost table
 ├── shopify-fee-calculator.html  # dedicated Shopify page + plan comparison
 ├── tiktok-shop-fee-calculator.html
 ├── styles.css                   # design system, layout, responsive rules
 ├── calc.js                      # calculation engine only (no DOM, UMD — works in Node too)
 ├── app.js                       # UI wiring: tabs, live rendering, copy, presets, plan compare
-├── sitemap.xml                  # all five URLs
+├── sitemap.xml                  # all eight URLs
 ├── assets/
 │   ├── favicon.svg
 │   ├── icon-512.png             # apple-touch-icon
@@ -36,9 +43,9 @@ seller-margin-hub/
 ├── robots.txt
 ├── README.md
 ├── tools/
-│   └── build_pages.py           # regenerates the four tool pages
+│   └── build_pages.py           # regenerates the seven tool pages
 └── tests/
-    ├── test_calc.py             # 220 checks: fee math, UI, layout, page metadata
+    ├── test_calc.py             # 428 checks: fee math, UI, layout, page metadata, affiliate rel
     ├── make_og_image.py         # regenerates og-cover.png / icon-512.png
     └── screenshots/             # generated desktop + mobile captures
 ```
@@ -191,6 +198,46 @@ Printing cost = fixed cost + (page count × per-page cost), per the US table:
   band the chart labels first); if KDP bills 110 pages per-page, the difference is $0.02 on
   black ink.
 
+### eBay (US seller, no Store subscription, USD)
+
+| Fee | Rate |
+| --- | --- |
+| Final value fee — most categories | 13.6% of the sale up to $7,500 per item, 2.35% above |
+| Final value fee — books/movies/music | 15.3% up to $7,500, 2.35% above |
+| Final value fee — trading cards | 13.25% up to $7,500, 2.35% above |
+| Final value fee — sneakers | 8% at $150+, no per-order fee; 13.6% plus per-order below |
+| Final value fee — jewelry & watches | 15% up to $5,000; 9% of the whole sale above |
+| Per-order fee | $0.30 for sales of $10.00 or less, $0.40 above |
+| Insertion | 250 free listings a month, then $0.35 |
+| Promoted Listings (general) | seller-set ad rate on the sale, charged when the item sells |
+
+- Sale total = item price + buyer-paid shipping (sales tax excluded from the model; eBay charges
+  the fee on it too, which the fineprint notes).
+- Net profit = sale total − final value fee − per-order fee − insertion − ad fee − COGS − postage.
+- Break-even price is solved numerically so the $7,500 tier and the sneaker threshold are handled.
+- Max ad rate = (sale − fees − COGS − postage) ÷ sale.
+
+### Amazon FBA (US, standard size, 2026 card)
+
+- Referral fee = category rate × sale price, minimum $0.30 (15% most categories, 8% electronics,
+  12% automotive/industrial, 17% clothing, 45% device accessories; media adds a $1.80 closing fee).
+- Fulfillment fee = the 2026 standard-size cell for size tier, shipping-weight band and price band
+  (under $10 / $10–$50 / over $50); above 48 oz large standard adds $0.08 per started 4 oz.
+- Fuel and logistics surcharge: 3.5% on the fulfillment fee since 17 April 2026 (toggle).
+- Holiday peak card replaces the non-peak card from 15 Oct 2026 to 14 Jan 2027 (toggle).
+- Storage and inbound placement are per-unit inputs; the selling plan is $39.99/month spread over
+  the units per month, or $0.99 per item on Individual.
+- Break-even price is solved numerically; max product cost = price − all fees.
+
+### Break-even ROAS
+
+- Kept revenue = (price + shipping) × (1 − return rate).
+- Contribution = kept revenue − platform fees − COGS − shipping − return postage × return rate.
+- Margin before ads = contribution ÷ kept revenue.
+- Break-even ROAS = kept revenue ÷ contribution = 1 ÷ margin.
+- Target-profit ROAS = 1 ÷ (margin − target margin).
+- Max CPA = contribution. Profit at a given ROAS = contribution − kept revenue ÷ ROAS.
+
 ### POD
 
 - Revenue = retail price + shipping charged.
@@ -249,9 +296,11 @@ Printing cost = fixed cost + (page count × per-page cost), per the US table:
 `tests/test_calc.py` runs the shipped `calc.js` inside a real Chromium engine and checks it
 against hand-computed values from the tables above, then drives the UI (tabs, live updates,
 free-shipping toggle, presets, ACOS/CPC switch, Shopify plan switching, TikTok custom rate,
-copy button). It also sweeps all five pages for title/description/canonical/og:url, JSON-LD,
-H1 count, internal links, console errors and mobile horizontal scroll, and cross-checks the
-generated KDP printing-cost table against `calc.js`.
+eBay category switching, FBA surcharge/peak toggles and the ROAS target, copy button). It also
+sweeps all eight pages for title/description/canonical/og:url, JSON-LD (WebApplication,
+BreadcrumbList, FAQPage), H1 count, internal links, affiliate `rel`, the sitemap's eight URLs,
+console errors and mobile horizontal scroll, and cross-checks the generated KDP printing-cost
+table and eBay example values against `calc.js`.
 
 ```bash
 pip install playwright
@@ -259,7 +308,7 @@ python -m playwright install chromium
 python3 seller-margin-hub/tests/test_calc.py
 ```
 
-Expected result: `220/220 checks passed`, plus fresh files in `tests/screenshots/`.
+Expected result: `428/428 checks passed`, plus fresh files in `tests/screenshots/`.
 
 On a minimal Linux container, Chromium may need a font config and shared libraries. The run
 used here:
@@ -283,7 +332,7 @@ Screenshots produced:
 ## Regenerating assets and pages
 
 ```bash
-python3 tools/build_pages.py                        # the four tool pages (run from the repo root)
+python3 tools/build_pages.py                        # the seven tool pages (run from the repo root)
 python3 seller-margin-hub/tests/make_og_image.py    # og-cover.png + icon-512.png
 ```
 

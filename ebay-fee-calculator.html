@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>eBay Fee Calculator 2026 — Final Value Fee, Promoted Listings and Net Profit | Seller Margin Hub</title>
+<meta name="description" content="Enter an eBay sale price to see the final value fee by category, the $0.30 or $0.40 per-order fee, any Promoted Listings ad rate, and the profit left after your product and postage costs." />
+<meta name="keywords" content="ebay fee calculator, ebay final value fee 2026, ebay fees calculator, ebay promoted listings fee, ebay per order fee, ebay profit calculator" />
+<meta name="author" content="Seller Margin Hub" />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#0b1220" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Seller Margin Hub" />
+<meta property="og:title" content="eBay Fee Calculator — final value fee and real profit per sale" />
+<meta property="og:description" content="Category final value fee, per-order fee and Promoted Listings, with your net profit and break-even price." />
+<meta property="og:url" content="https://artso159.github.io/seller-margin-hub/ebay-fee-calculator.html" />
+<meta property="og:image" content="https://artso159.github.io/seller-margin-hub/assets/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="eBay Fee Calculator — final value fee and real profit per sale" />
+<meta name="twitter:description" content="Category final value fee, per-order fee and Promoted Listings, with your net profit and break-even price." />
+<meta name="twitter:image" content="https://artso159.github.io/seller-margin-hub/assets/og-cover.png" />
+
+<link rel="canonical" href="https://artso159.github.io/seller-margin-hub/ebay-fee-calculator.html" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/icon-512.png" />
+<link rel="stylesheet" href="styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "eBay Fee Calculator — Seller Margin Hub",
+      "url": "https://artso159.github.io/seller-margin-hub/ebay-fee-calculator.html",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "description": "eBay fee and profit calculator: final value fee by category, the $0.30/$0.40 per-order fee, Promoted Listings ad rate and net profit per sale for US sellers.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Seller Margin Hub", "item": "https://artso159.github.io/seller-margin-hub/" },
+        { "@type": "ListItem", "position": 2, "name": "eBay fee calculator", "item": "https://artso159.github.io/seller-margin-hub/ebay-fee-calculator.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does eBay keep when an item sells?",
+          "acceptedAnswer": { "@type": "Answer", "text": "One final value fee on the total amount of the sale, plus a per-order fee of $0.30 or $0.40. For most US categories the final value fee is 13.6% of the sale up to $7,500 per item and 2.35% of anything above that. Books, movies and music are 15.3%; trading cards are 13.25%. eBay Payments is built into that fee, so there is no separate card processing charge on top." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the final value fee charged on shipping?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The fee base is the total amount of the sale: item price, handling charges and the shipping the buyer pays. A $20 item with $6 shipping is charged on $26, not $20. Move the postage into the item price and label the listing “free shipping” and the fee does not budge, because the total the buyer pays is the same; only the presentation changed." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the per-order fee sometimes $0.30 and sometimes $0.40?",
+          "acceptedAnswer": { "@type": "Answer", "text": "eBay splits it at $10. Orders with a total amount of the sale of $10.00 or less pay $0.30; anything above $10.00 pays $0.40. It is charged once per order, not per item, which is why bundling two cheap items into one checkout is cheaper than two separate orders." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did my sneaker sale get 13.6% instead of 8%?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The 8% sneaker rate only starts at a total amount of the sale of $150 or more. Below that threshold the sale falls back to the most-categories rate plus the per-order fee. The calculator switches rates automatically and shows a warning when a sneaker sale sits under the threshold." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do Promoted Listings change the maths?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A general (formerly Standard) Promoted Listings campaign charges your ad rate as a percentage of the total sale when a buyer clicks the ad and buys within 30 days. The rate is yours to set and sits on top of the final value fee, so it comes straight out of the same margin — enter it and compare the result with the maximum ad rate the KPI box shows." }
+        },
+        {
+          "@type": "Question",
+          "name": "How much should I spend on Promoted Listings?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Start from the ceiling, not from a competitor's rate. The maximum ad rate here is the share of the sale that still leaves $0 after every fee and your costs. On a $29 sale with $6 of product and postage and a $4.24 fee total, the ceiling is about 65% — but a rate that leaves no profit is not a strategy, so most sellers aim well below it." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do eBay Store subscribers pay lower fees?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. With a Basic Store or higher, most categories drop to 12.7% up to $2,500 per item and 2.35% above, and sneakers over $150 drop from 8% to 7%. Books, movies and music stay at 15.3%. This calculator models the no-Store rates; subtract the difference by hand if you subscribe, or compare the subscription against the saving before you sign up." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the $0.35 insertion fee?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The first 250 listings each month are free. After that eBay charges $0.35 per listing, whether or not it sells. It is a fixed cost per listing, so on a $12 item it is already almost 3% of the price — tick the box in the calculator when you are past the free allowance." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my payout a little lower than the number here?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sales tax. eBay charges the final value fee on the tax-inclusive payment too, and the seller never keeps that tax. This page leaves tax out because it varies by state, so on a taxed order the real fee is roughly 13.6% of the tax higher than shown. Optional listing upgrades and international fees are also outside the model." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I price an item backwards from a target profit?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Add up the fixed costs — product, postage, per-order fee, insertion — and divide by the share of the sale you keep. At the 13.6% rate with no ads you keep 86.4% of every dollar of the sale, so a $7 product with $6.40 of postage and a $0.40 per-order fee needs ($7 + $6.40 + $0.40) ÷ (1 − 0.136 − 0.30) = $24.43 to leave a 30% margin on price." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Seller Margin Hub home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="30" height="30" rx="8" fill="#0f7a5f"></rect>
+        <path d="M9 22V10h3.1l3.9 6.4L19.9 10H23v12h-3v-6.8L16.9 21h-1.8L12 15.2V22H9Z" fill="#fff"></path>
+      </svg>
+      <span class="brand-text">Seller Margin <b>Hub</b></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="etsy-fee-calculator.html">Etsy fees</a>
+      <a href="kdp-royalty-calculator.html">KDP royalty</a>
+      <a href="amazon-fba-calculator.html">Amazon FBA</a>
+      <a href="ebay-fee-calculator.html" aria-current="page">eBay fees</a>
+      <a href="shopify-fee-calculator.html">Shopify fees</a>
+      <a href="tiktok-shop-fee-calculator.html">TikTok Shop</a>
+      <a href="roas-break-even-calculator.html">Break-even ROAS</a>
+    </nav>
+    <a class="header-cta" href="./">All calculators</a>
+  </div>
+</header>
+<nav class="crumbs" aria-label="Breadcrumb">
+  <div class="wrap">
+    <ol>
+      <li><a href="./">Seller Margin Hub</a></li>
+      <li><span aria-current="page">eBay fee calculator</span></li>
+    </ol>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="hero hero-sm">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">eBay US · verified 10 December 2026</p>
+      <h1>eBay Fee Calculator</h1>
+      <p class="hero-sub">
+        Enter one sale and see every fee eBay takes — the category final value fee on item plus shipping, the per-order fee, any Promoted Listings ad rate — and the money left after your product cost and postage.
+      </p>
+      <ul class="hero-points">
+        <li>Category rate applied automatically</li>
+        <li>Promoted Listings modelled</li>
+        <li>Break-even price and max ad rate</li>
+      </ul>
+      <p class="hero-note">Rates were checked against eBay's selling-fees pages on 10 December 2026 for a US seller without a Store subscription.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" data-ad-slot="leaderboard-top" aria-hidden="true" style="margin-top:22px">
+      <span>Advertisement</span>
+    </div>
+  </div>
+
+  <section class="tool tool--page" id="calculator">
+    <div class="wrap">
+      <header class="tool-head">
+        <h2>One sale, every eBay fee</h2>
+        <p>
+          The final value fee lands on item price plus shipping, the per-order fee is charged once, and an ad rate comes
+          out of the same pot. Product cost and postage are what decide whether the sale was worth making.
+        </p>
+      </header>
+
+      <div class="tool-grid">
+        <form class="card form" id="ebay-form" autocomplete="off" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="ebay-category">Category</label>
+              <select id="ebay-category" name="category">
+                <option value="most" selected>Most categories (13.6%)</option>
+                <option value="books">Books, movies &amp; music (15.3%)</option>
+                <option value="trading">Trading cards (13.25%)</option>
+                <option value="sneakers">Sneakers over $150 (8%)</option>
+                <option value="jewelry">Jewelry &amp; watches (15% · 9% over $5,000)</option>
+                <option value="custom">Custom rate</option>
+              </select>
+              <p class="hint">Sneakers under $150 fall back to the 13.6% rate.</p>
+            </div>
+            <div class="field" data-ebay-custom hidden>
+              <label for="ebay-custom-rate">Custom final value fee (%)</label>
+              <div class="input-suffix"><input id="ebay-custom-rate" name="customRate" type="number" inputmode="decimal" min="0" max="100" step="0.05" value="13.6" /><span>%</span></div>
+              <p class="hint">Applied to the whole sale with no tier.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="ebay-price">Item price (USD)</label>
+              <div class="input-money"><span>$</span><input id="ebay-price" name="price" type="number" inputmode="decimal" min="0" step="0.01" value="24.00" /></div>
+            </div>
+            <div class="field">
+              <label for="ebay-shipping">Shipping charged to buyer</label>
+              <div class="input-money"><span>$</span><input id="ebay-shipping" name="shipping" type="number" inputmode="decimal" min="0" step="0.01" value="5.00" /></div>
+              <p class="hint">Buyer-paid shipping is part of the fee base.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="ebay-cogs">Product cost (COGS)</label>
+              <div class="input-money"><span>$</span><input id="ebay-cogs" name="cogs" type="number" inputmode="decimal" min="0" step="0.01" value="6.00" /></div>
+            </div>
+            <div class="field">
+              <label for="ebay-shipcost">Postage you pay</label>
+              <div class="input-money"><span>$</span><input id="ebay-shipcost" name="shippingCost" type="number" inputmode="decimal" min="0" step="0.01" value="7.00" /></div>
+              <p class="hint">Label, packaging, the box you had to buy.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ebay-adrate">Promoted Listings ad rate (%)</label>
+            <div class="input-suffix"><input id="ebay-adrate" name="adRate" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="0" /><span>%</span></div>
+            <p class="hint">Leave at 0 for an organic sale. The ad fee is charged only when the ad leads to a sale.</p>
+          </div>
+
+          <label class="check" for="ebay-insertion"><input id="ebay-insertion" type="checkbox" /> Include the $0.35 insertion fee (past 250 free listings)</label>
+
+          <p class="form-note">
+            US seller, no Store subscription, USD. Sales tax is excluded, so a taxed order costs a few cents more. Listing
+            upgrades, international fees and returns are not modelled.
+          </p>
+        </form>
+
+        <aside class="card result" aria-live="polite" aria-atomic="true">
+          <div class="result-hero">
+            <span class="result-label">Net profit per sale</span>
+            <strong class="result-value" id="ebay-net">$0.00</strong>
+            <span class="result-sub" id="ebay-margin">—</span>
+          </div>
+
+          <div class="bar" id="ebay-bar" aria-hidden="true">
+            <span class="seg seg-fees" data-seg="fees"></span>
+            <span class="seg seg-cost" data-seg="cost"></span>
+            <span class="seg seg-profit" data-seg="profit"></span>
+          </div>
+          <div class="legend">
+            <span><i class="dot dot-fees"></i>Fees</span>
+            <span><i class="dot dot-cost"></i>Costs</span>
+            <span><i class="dot dot-profit"></i>Profit</span>
+          </div>
+
+          <dl class="rows">
+            <div><dt>Buyer pays (item + shipping)</dt><dd id="ebay-total">$0.00</dd></div>
+            <div><dt>Final value fee <small id="ebay-fvf-label">—</small></dt><dd id="ebay-fvf">$0.00</dd></div>
+            <div><dt>Per-order fee</dt><dd id="ebay-perorder">$0.00</dd></div>
+            <div><dt>Promoted Listings ad fee</dt><dd id="ebay-adfee">$0.00</dd></div>
+            <div><dt>Insertion fee</dt><dd id="ebay-insertion-fee">$0.00</dd></div>
+            <div class="row-total"><dt>Total eBay fees</dt><dd id="ebay-total-fees">$0.00</dd></div>
+            <div><dt>Product cost</dt><dd id="ebay-cogs-out">$0.00</dd></div>
+            <div><dt>Postage you pay</dt><dd id="ebay-shipcost-out">$0.00</dd></div>
+            <div class="row-strong"><dt>Net profit</dt><dd id="ebay-net-2">$0.00</dd></div>
+          </dl>
+
+          <div class="kpis kpis-4">
+            <div class="kpi">
+              <span class="kpi-label">Margin on item price</span>
+              <strong id="ebay-kpi-margin">—</strong>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Fees as % of sale</span>
+              <strong id="ebay-kpi-fee">—</strong>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Break-even price</span>
+              <strong id="ebay-kpi-breakeven">—</strong>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Max ad rate</span>
+              <strong id="ebay-kpi-maxad">—</strong>
+            </div>
+          </div>
+
+          <p class="warn" id="ebay-warn" hidden></p>
+          <button class="btn btn-copy" type="button" id="ebay-copy" data-copy="ebay">Copy results</button>
+          <p class="result-note" id="ebay-note"></p>
+        </aside>
+      </div>
+
+      <details class="explain">
+        <summary>How the eBay fee calculation works</summary>
+        <p>
+          The final value fee is a percentage of the <strong>total amount of the sale</strong> — item price, handling and
+          the shipping the buyer pays — plus a per-order fee of <strong>$0.30</strong> on a sale of $10.00 or less and
+          <strong>$0.40</strong> above that. Most categories use <strong>13.6% up to $7,500 per item</strong> and 2.35% on
+          the part above $7,500. Sneakers at $150 or more pay <strong>8%</strong> with no per-order fee.
+        </p>
+        <p>
+          Net profit = buyer pays − final value fee − per-order fee − insertion fee − Promoted Listings ad fee − product
+          cost − postage. The break-even price is the lowest item price that still leaves $0 with the same shipping, and
+          the max ad rate is the share of the sale that ads could take before the profit disappears.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="examples">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>Three eBay sales, worked out</h2>
+        <p>Same calculator, three categories — the fee rate and the per-order rule change the answer as much as the price.</p>
+      </header>
+      <div class="example-grid">
+        <article class="example">
+          <h3>Trading card · $24</h3>
+          <p class="example-sub">$5 shipping · $6 cost · $7 postage · no ads</p>
+          <dl>
+            <div><dt>Buyer pays</dt><dd>$29.00</dd></div>
+            <div><dt>Final value fee 13.25%</dt><dd>$3.84</dd></div>
+            <div><dt>Per-order fee</dt><dd>$0.40</dd></div>
+            <div><dt>You keep</dt><dd class="best">$11.76</dd></div>
+            <div><dt>Margin on item price</dt><dd>49.0%</dd></div>
+          </dl>
+        </article>
+        <article class="example">
+          <h3>Sneakers · $260</h3>
+          <p class="example-sub">$15 shipping · $120 cost · $18 postage</p>
+          <dl>
+            <div><dt>Buyer pays</dt><dd>$275.00</dd></div>
+            <div><dt>Final value fee 8%</dt><dd>$22.00</dd></div>
+            <div><dt>Per-order fee</dt><dd>not charged</dd></div>
+            <div><dt>You keep</dt><dd class="best">$115.00</dd></div>
+            <div><dt>Margin on item price</dt><dd>44.2%</dd></div>
+          </dl>
+        </article>
+        <article class="example">
+          <h3>Book set · $58</h3>
+          <p class="example-sub">$6 shipping · $9 cost · $5.50 postage · 8% ad rate</p>
+          <dl>
+            <div><dt>Buyer pays</dt><dd>$64.00</dd></div>
+            <div><dt>Final value fee 15.3%</dt><dd>$9.79</dd></div>
+            <div><dt>Promoted Listings 8%</dt><dd>$5.12</dd></div>
+            <div><dt>You keep</dt><dd class="best">$34.19</dd></div>
+            <div><dt>Margin on item price</dt><dd>58.9%</dd></div>
+          </dl>
+        </article>
+      </div>
+      <p class="fineprint">
+        Each example is a US sale without a Store subscription, rounded to the cent, with no insertion fee and no sales tax.
+        The sneaker example clears the $150 threshold, so the 8% rate applies and the per-order fee is not charged.
+      </p>
+    </div>
+  </section>
+
+  <section class="section alt" id="fees">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>eBay's US rates, and where each one comes from</h2>
+        <p>Every percentage below is taken from eBay's own fee pages, read on 10 December 2026.</p>
+      </header>
+
+      <div class="table-wrap">
+        <table class="rates">
+          <thead>
+            <tr><th scope="col">Fee</th><th scope="col">Rate used</th><th scope="col">Official source</th></tr>
+          </thead>
+          <tbody>
+        <tr><th scope="row">Final value fee — most categories</th><td>13.6% of the sale up to $7,500 per item, then 2.35%</td><td><a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees" target="_blank" rel="noopener">eBay — Selling fees</a></td></tr>
+        <tr><th scope="row">Final value fee — books, movies &amp; music</th><td>15.3% up to $7,500 per item, then 2.35%</td><td><a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees" target="_blank" rel="noopener">eBay — Selling fees</a></td></tr>
+        <tr><th scope="row">Final value fee — sneakers over $150</th><td>8% of the sale, per-order fee not charged</td><td><a href="https://www.ebay.com/sellercenter/selling/start-selling-on-ebay/seller-fees" target="_blank" rel="noopener">eBay — Seller Center fees</a></td></tr>
+        <tr><th scope="row">Final value fee — trading cards</th><td>13.25% up to $7,500 per item, then 2.35%</td><td><a href="https://www.ebay.com/sellercenter/selling/start-selling-on-ebay/seller-fees" target="_blank" rel="noopener">eBay — Seller Center fees</a></td></tr>
+        <tr><th scope="row">Per-order fee</th><td>$0.30 when the sale is $10.00 or less · $0.40 above $10.00</td><td><a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822" target="_blank" rel="noopener">eBay — Fee tables</a></td></tr>
+        <tr><th scope="row">Insertion fee</th><td>First 250 listings a month free, then $0.35 per listing</td><td><a href="https://www.ebay.com/help/selling/listings/listing-tips/free-listings?id=4163" target="_blank" rel="noopener">eBay — Free listings</a></td></tr>
+        <tr><th scope="row">Promoted Listings (general)</th><td>Your ad rate on the total sale, charged only when the promoted item sells</td><td><a href="https://export.ebay.com/en/services-tools/advertising/general-campaign-strategy/" target="_blank" rel="noopener">eBay — General campaign strategy</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fineprint">
+        eBay can change fees without much notice, and Store subscribers pay less in most categories. The tiered final
+        value fee is calculated per item, not per order, and sales tax — which eBay also charges the fee on — is excluded
+        from this model.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap narrow">
+      <header class="section-head">
+        <h2>Pricing backwards from the fee</h2>
+      </header>
+      <p class="lede">
+        Before your own costs, 86.4 cents of every dollar of the sale survives the most-categories fee, so price = (product +
+        postage + per-order fee + insertion) ÷ (1 − 0.136 − target margin). A $7 product with $6.40 of postage and a $0.40
+        per-order fee needs <strong>$24.43</strong> to leave a 30% margin on the item price.
+      </p>
+      <p class="lede">
+        Add the ad rate to that denominator and the price climbs fast: at 8% Promoted Listings the same item needs $28.54.
+        That is the honest cost of buying visibility, and it is why the max ad rate box matters more than any “suggested”
+        rate in the campaign builder — it tells you the point where the sale stops paying for itself.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap narrow">
+      <header class="section-head">
+        <h2>eBay fee questions, answered</h2>
+        <p>The final value fee, the per-order split and what Promoted Listings really costs.</p>
+      </header>
+
+      <div class="faq">
+        <details>
+          <summary>What does eBay keep when an item sells?</summary>
+          <p>One final value fee on the total amount of the sale, plus a per-order fee of $0.30 or $0.40. For most US categories the final value fee is 13.6% of the sale up to $7,500 per item and 2.35% of anything above that. Books, movies and music are 15.3%; trading cards are 13.25%. eBay Payments is built into that fee, so there is no separate card processing charge on top.</p>
+        </details>
+        <details>
+          <summary>Is the final value fee charged on shipping?</summary>
+          <p>Yes. The fee base is the total amount of the sale: item price, handling charges and the shipping the buyer pays. A $20 item with $6 shipping is charged on $26, not $20. Move the postage into the item price and label the listing “free shipping” and the fee does not budge, because the total the buyer pays is the same; only the presentation changed.</p>
+        </details>
+        <details>
+          <summary>Why is the per-order fee sometimes $0.30 and sometimes $0.40?</summary>
+          <p>eBay splits it at $10. Orders with a total amount of the sale of $10.00 or less pay $0.30; anything above $10.00 pays $0.40. It is charged once per order, not per item, which is why bundling two cheap items into one checkout is cheaper than two separate orders.</p>
+        </details>
+        <details>
+          <summary>Why did my sneaker sale get 13.6% instead of 8%?</summary>
+          <p>The 8% sneaker rate only starts at a total amount of the sale of $150 or more. Below that threshold the sale falls back to the most-categories rate plus the per-order fee. The calculator switches rates automatically and shows a warning when a sneaker sale sits under the threshold.</p>
+        </details>
+        <details>
+          <summary>How do Promoted Listings change the maths?</summary>
+          <p>A general (formerly Standard) Promoted Listings campaign charges your ad rate as a percentage of the total sale when a buyer clicks the ad and buys within 30 days. The rate is yours to set and sits on top of the final value fee, so it comes straight out of the same margin — enter it and compare the result with the maximum ad rate the KPI box shows.</p>
+        </details>
+        <details>
+          <summary>How much should I spend on Promoted Listings?</summary>
+          <p>Start from the ceiling, not from a competitor's rate. The maximum ad rate here is the share of the sale that still leaves $0 after every fee and your costs. On a $29 sale with $6 of product and postage and a $4.24 fee total, the ceiling is about 65% — but a rate that leaves no profit is not a strategy, so most sellers aim well below it.</p>
+        </details>
+        <details>
+          <summary>Do eBay Store subscribers pay lower fees?</summary>
+          <p>Yes. With a Basic Store or higher, most categories drop to 12.7% up to $2,500 per item and 2.35% above, and sneakers over $150 drop from 8% to 7%. Books, movies and music stay at 15.3%. This calculator models the no-Store rates; subtract the difference by hand if you subscribe, or compare the subscription against the saving before you sign up.</p>
+        </details>
+        <details>
+          <summary>What is the $0.35 insertion fee?</summary>
+          <p>The first 250 listings each month are free. After that eBay charges $0.35 per listing, whether or not it sells. It is a fixed cost per listing, so on a $12 item it is already almost 3% of the price — tick the box in the calculator when you are past the free allowance.</p>
+        </details>
+        <details>
+          <summary>Why is my payout a little lower than the number here?</summary>
+          <p>Sales tax. eBay charges the final value fee on the tax-inclusive payment too, and the seller never keeps that tax. This page leaves tax out because it varies by state, so on a taxed order the real fee is roughly 13.6% of the tax higher than shown. Optional listing upgrades and international fees are also outside the model.</p>
+        </details>
+        <details>
+          <summary>How do I price an item backwards from a target profit?</summary>
+          <p>Add up the fixed costs — product, postage, per-order fee, insertion — and divide by the share of the sale you keep. At the 13.6% rate with no ads you keep 86.4% of every dollar of the sale, so a $7 product with $6.40 of postage and a $0.40 per-order fee needs ($7 + $6.40 + $0.40) ÷ (1 − 0.136 − 0.30) = $24.43 to leave a 30% margin on price.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section alt" id="more">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>More free calculators</h2>
+        <p>Every calculator runs in your browser, free, with no sign-up.</p>
+      </header>
+      <div class="cards link-cards">
+        <a class="res-card" href="etsy-fee-calculator.html">
+          <span class="res-tag">Etsy</span>
+          <h3>Etsy fee calculator</h3>
+          <p>Listing, 6.5% transaction, 3% + $0.25 processing and Offsite Ads, itemized per order.</p>
+          <span class="res-link">Open calculator →</span>
+        </a>
+        <a class="res-card" href="kdp-royalty-calculator.html">
+          <span class="res-tag">Amazon KDP</span>
+          <h3>KDP royalty calculator</h3>
+          <p>Paperback printing cost and the 50% or 60% royalty band, with a full printing-cost table.</p>
+          <span class="res-link">Open calculator →</span>
+        </a>
+        <a class="res-card" href="amazon-fba-calculator.html">
+          <span class="res-tag">Amazon FBA</span>
+          <h3>Amazon FBA calculator</h3>
+          <p>Referral fee, the 2026 fulfillment fee by size and weight, storage and profit per unit.</p>
+          <span class="res-link">Open calculator →</span>
+        </a>
+        <a class="res-card" href="shopify-fee-calculator.html">
+          <span class="res-tag">Shopify</span>
+          <h3>Shopify fee calculator</h3>
+          <p>Card rates, the 30¢ per-order fee and third-party gateway costs, plan by plan.</p>
+          <span class="res-link">Open calculator →</span>
+        </a>
+        <a class="res-card" href="tiktok-shop-fee-calculator.html">
+          <span class="res-tag">TikTok Shop</span>
+          <h3>TikTok Shop fee calculator</h3>
+          <p>Referral fee, affiliate commission and what is left after fulfilment.</p>
+          <span class="res-link">Open calculator →</span>
+        </a>
+        <a class="res-card" href="roas-break-even-calculator.html">
+          <span class="res-tag">Advertising</span>
+          <h3>Break-even ROAS calculator</h3>
+          <p>Margin before ads, the ROAS your ads have to beat, max CPA and monthly profit.</p>
+          <span class="res-link">Open calculator →</span>
+        </a>
+        <a class="res-card" href="index.html#pod">
+          <span class="res-tag">Print on demand</span>
+          <h3>POD margin &amp; ROAS calculator</h3>
+          <p>Contribution per order and the break-even ROAS your ads have to beat.</p>
+          <span class="res-link">Open calculator →</span>
+        </a>
+        <a class="res-card" href="index.html">
+          <span class="res-tag">Hub</span>
+          <h3>All calculators</h3>
+          <p>The overview page: every tool, the fee sources table and the seller FAQ.</p>
+          <span class="res-link">Open calculator →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="design-tools">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>Design assets for these listings</h2>
+        <p>Commercial-use fonts, graphics and coloring-book interiors you can sell on Etsy, KDP and POD.</p>
+      </header>
+
+      <div class="cards link-cards">
+        <a class="res-card" href="https://www.creativefabrica.com/ref/30789207/" data-aff="creative-fabrica" rel="sponsored noopener" target="_blank">
+          <span class="res-tag">Design assets</span>
+          <h3>Creative Fabrica</h3>
+          <p>Commercial-use fonts, graphics and full coloring-book bundles for KDP and POD.</p>
+          <span class="res-link">Browse assets →</span>
+        </a>
+      </div>
+      <p class="fineprint">This is an affiliate link: it costs you nothing and never changes the numbers in the calculators.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" data-ad-slot="footer" aria-hidden="true">
+      <span>Advertisement</span>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <a class="brand brand-footer" href="./">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="#ffffff" opacity="0.14"></rect>
+          <path d="M9 22V10h3.1l3.9 6.4L19.9 10H23v12h-3v-6.8L16.9 21h-1.8L12 15.2V22H9Z" fill="#ffffff"></path>
+        </svg>
+        <span class="brand-text">Seller Margin Hub</span>
+      </a>
+      <p class="footer-note">Free profit calculators for people who sell things online.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="etsy-fee-calculator.html">Etsy fees</a>
+      <a href="kdp-royalty-calculator.html">KDP royalty</a>
+      <a href="amazon-fba-calculator.html">Amazon FBA</a>
+      <a href="ebay-fee-calculator.html">eBay fees</a>
+      <a href="shopify-fee-calculator.html">Shopify fees</a>
+      <a href="tiktok-shop-fee-calculator.html">TikTok Shop fees</a>
+      <a href="roas-break-even-calculator.html">Break-even ROAS</a>
+      <a href="index.html#pod">POD margin</a>
+      <a href="index.html#sources">Fee sources</a>
+    </nav>
+  </div>
+  <div class="wrap footer-legal">
+    <p>
+      Independent tool. Not affiliated with, endorsed by, or sponsored by Etsy, Inc.,
+      Amazon.com, Inc., Shopify Inc. or TikTok. Rates are estimates based on published fee
+      schedules and may change.
+    </p>
+    <p>© <span id="year">2026</span> Seller Margin Hub</p>
+  </div>
+</footer>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

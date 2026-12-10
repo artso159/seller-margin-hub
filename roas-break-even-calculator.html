@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Break-Even ROAS Calculator 2026 — Margin Before Ads, Max CPA and Profit | Seller Margin Hub</title>
+<meta name="description" content="Turn price, product cost, fees and returns into the margin before ads, the break-even ROAS your ads must beat, the ROAS that hits a target profit and the maximum CPA you can pay." />
+<meta name="keywords" content="break even roas calculator, roas calculator, ad spend break even, max cpa calculator, margin before ads, target roas calculator" />
+<meta name="author" content="Seller Margin Hub" />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#0b1220" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Seller Margin Hub" />
+<meta property="og:title" content="Break-Even ROAS Calculator — margin before ads and max CPA" />
+<meta property="og:description" content="The ROAS your ads have to beat, the ROAS for a target profit, and the profit at your actual ROAS." />
+<meta property="og:url" content="https://artso159.github.io/seller-margin-hub/roas-break-even-calculator.html" />
+<meta property="og:image" content="https://artso159.github.io/seller-margin-hub/assets/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Break-Even ROAS Calculator — margin before ads and max CPA" />
+<meta name="twitter:description" content="The ROAS your ads have to beat, the ROAS for a target profit, and the profit at your actual ROAS." />
+<meta name="twitter:image" content="https://artso159.github.io/seller-margin-hub/assets/og-cover.png" />
+
+<link rel="canonical" href="https://artso159.github.io/seller-margin-hub/roas-break-even-calculator.html" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/icon-512.png" />
+<link rel="stylesheet" href="styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Break-Even ROAS Calculator — Seller Margin Hub",
+      "url": "https://artso159.github.io/seller-margin-hub/roas-break-even-calculator.html",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "description": "Break-even ROAS calculator: margin before ads, the ROAS at which ad spend breaks even, the ROAS for a target profit, max CPA and profit per order and per month.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Seller Margin Hub", "item": "https://artso159.github.io/seller-margin-hub/" },
+        { "@type": "ListItem", "position": 2, "name": "Break-even ROAS calculator", "item": "https://artso159.github.io/seller-margin-hub/roas-break-even-calculator.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is break-even ROAS?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The return on ad spend at which ad profit is exactly zero — the ad-attributed revenue divided by the contribution that order leaves before ads. If an order keeps $15.49 of $35.89 in revenue, break-even ROAS is 35.89 ÷ 15.49 = 2.32×. Spend less than that per order and the ads pay; spend more and they eat into the product margin." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is break-even ROAS just 1 ÷ margin?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, when margin is measured against the same revenue the ROAS uses. A 43% margin before ads breaks even at 1 ÷ 0.43 = 2.32×. The trap is mixing bases: a 43% margin on the item price is not the same as 43% of the order total once shipping is included, so keep both numbers on the same revenue line." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should ROAS use revenue before or after returns?",
+          "acceptedAnswer": { "@type": "Answer", "text": "After. Returned orders refund revenue but rarely refund the product cost, the outbound postage or the return postage, so the ad spend that produced them bought nothing. Folding the return rate into revenue before calculating the margin raises break-even ROAS — which is correct, because you are paying for orders you do not keep." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my break-even ROAS so high?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Three usual reasons: a low price against fixed fees, a product cost above 35–40% of revenue, or a return rate that quietly removes a fifth of the contribution. A $20 product with $8 of cost and $3.50 of fees keeps only $8.50, so break-even ROAS is already 2.35× before any returns are counted." }
+        },
+        {
+          "@type": "Question",
+          "name": "What counts as a good ROAS?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Only your own break-even number does. A 4× ROAS is excellent on a 60% margin product and a loss on a 20% margin one. Compare the actual ROAS with the break-even figure on this page: the gap between them is the profit, and the goal is to widen the gap, not to chase a number someone quoted online." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between ROAS and ACOS?",
+          "acceptedAnswer": { "@type": "Answer", "text": "ROAS puts revenue on top and spend underneath; ACOS swaps them, so 4× and 25% are one campaign described twice. Amazon Ads quotes ACOS by default while most social and search platforms quote ROAS, so before agreeing a target, confirm which of the two your media buyer is talking about — and convert with ROAS = 100 ÷ ACOS%." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the target-profit ROAS different from break-even?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Break-even leaves $0 after ads; the target version leaves the profit share you choose. Target ROAS = 1 ÷ (margin before ads − target profit margin). On a 43.2% margin with a 15% profit goal, that is 1 ÷ 0.282 = 3.55×. It is the number to put in a bidding target when you want the ads to pay for more than themselves." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is max CPA and how do I use it?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The most you can pay to acquire one order before it stops being profitable — the contribution per order. On a $35.89 order with $15.49 of contribution, any cost per acquisition below $15.49 adds profit. Use it as the bid ceiling in manual campaigns, or compare it with the cost per purchase your ad platform reports." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this work for Amazon, Meta and Google ads?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes — the maths is platform-independent. Enter the fees each channel charges (referral fees on Amazon, card fees on your own store, nothing on a pure affiliate sale), the product and shipping cost, the return rate, and the ROAS the platform reports. For Amazon Ads, ACOS is the number you have; divide 100 by it to get the ROAS to enter here." }
+        },
+        {
+          "@type": "Question",
+          "name": "How many orders should I enter for the monthly figure?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The number of ad-driven orders, not total orders. If half your orders come from organic search or repeat buyers, enter only the ad-attributed half, otherwise the monthly profit projection flatters the campaign." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Seller Margin Hub home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="30" height="30" rx="8" fill="#0f7a5f"></rect>
+        <path d="M9 22V10h3.1l3.9 6.4L19.9 10H23v12h-3v-6.8L16.9 21h-1.8L12 15.2V22H9Z" fill="#fff"></path>
+      </svg>
+      <span class="brand-text">Seller Margin <b>Hub</b></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="etsy-fee-calculator.html">Etsy fees</a>
+      <a href="kdp-royalty-calculator.html">KDP royalty</a>
+      <a href="amazon-fba-calculator.html">Amazon FBA</a>
+      <a href="ebay-fee-calculator.html">eBay fees</a>
+      <a href="shopify-fee-calculator.html">Shopify fees</a>
+      <a href="tiktok-shop-fee-calculator.html">TikTok Shop</a>
+      <a href="roas-break-even-calculator.html" aria-current="page">Break-even ROAS</a>
+    </nav>
+    <a class="header-cta" href="./">All calculators</a>
+  </div>
+</header>
+<nav class="crumbs" aria-label="Breadcrumb">
+  <div class="wrap">
+    <ol>
+      <li><a href="./">Seller Margin Hub</a></li>
+      <li><span aria-current="page">Break-even ROAS calculator</span></li>
+    </ol>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="hero hero-sm">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Advertising maths · checked 10 December 2026</p>
+      <h1>Break-Even ROAS Calculator</h1>
+      <p class="hero-sub">
+        What an order is worth before you spend a cent on ads — and the exact ROAS that turns ad spend into profit, at any price, cost, fee and return rate.
+      </p>
+      <ul class="hero-points">
+        <li>Margin before ads</li>
+        <li>Break-even and target ROAS</li>
+        <li>Max CPA and monthly profit</li>
+      </ul>
+      <p class="hero-note">Formulas are the standard unit-economics ones; the fee line is yours to set from any platform's published rates.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" data-ad-slot="leaderboard-top" aria-hidden="true" style="margin-top:22px">
+      <span>Advertisement</span>
+    </div>
+  </div>
+
+  <section class="tool tool--page" id="calculator">
+    <div class="wrap">
+      <header class="tool-head">
+        <h2>The ROAS your ads have to beat</h2>
+        <p>
+          Start from what an order keeps after the product, the postage, the platform fee and the returns you expect. That
+          contribution is the ad budget for one sale — divide it into revenue and you have the break-even ROAS.
+        </p>
+      </header>
+
+      <div class="tool-grid">
+        <form class="card form" id="roas-form" autocomplete="off" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="roas-price">Sale price (USD)</label>
+              <div class="input-money"><span>$</span><input id="roas-price" name="price" type="number" inputmode="decimal" min="0" step="0.01" value="32.00" /></div>
+            </div>
+            <div class="field">
+              <label for="roas-shipping">Shipping charged to buyer</label>
+              <div class="input-money"><span>$</span><input id="roas-shipping" name="shipping" type="number" inputmode="decimal" min="0" step="0.01" value="5.00" /></div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="roas-cogs">Product cost (COGS)</label>
+              <div class="input-money"><span>$</span><input id="roas-cogs" name="cogs" type="number" inputmode="decimal" min="0" step="0.01" value="12.50" /></div>
+            </div>
+            <div class="field">
+              <label for="roas-shipcost">Shipping you pay</label>
+              <div class="input-money"><span>$</span><input id="roas-shipcost" name="shippingCost" type="number" inputmode="decimal" min="0" step="0.01" value="5.00" /></div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="roas-feepct">Platform + processing fee (%)</label>
+              <div class="input-suffix"><input id="roas-feepct" name="feePct" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="6.5" /><span>%</span></div>
+              <p class="hint">Etsy 9.5%, Amazon 15%, Shopify ~2.9%, TikTok Shop 6%.</p>
+            </div>
+            <div class="field">
+              <label for="roas-fixedfee">Fixed fee per order</label>
+              <div class="input-money"><span>$</span><input id="roas-fixedfee" name="fixedFee" type="number" inputmode="decimal" min="0" step="0.01" value="0.45" /></div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="roas-returns">Return / refund rate (%)</label>
+              <div class="input-suffix"><input id="roas-returns" name="returnRate" type="number" inputmode="decimal" min="0" max="99" step="0.5" value="3" /><span>%</span></div>
+              <p class="hint">Refunded revenue, with the product cost still spent.</p>
+            </div>
+            <div class="field">
+              <label for="roas-returnship">Return postage you pay</label>
+              <div class="input-money"><span>$</span><input id="roas-returnship" name="returnShipping" type="number" inputmode="decimal" min="0" step="0.01" value="4.00" /></div>
+              <p class="hint">Charged per returned order only.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="roas-target">Target profit (% of revenue)</label>
+              <div class="input-suffix"><input id="roas-target" name="targetMargin" type="number" inputmode="decimal" min="0" max="99" step="1" value="15" /><span>%</span></div>
+            </div>
+            <div class="field">
+              <label for="roas-actual">Your actual ROAS</label>
+              <input id="roas-actual" name="actualRoas" type="number" inputmode="decimal" min="0" step="0.05" value="3.0" />
+              <p class="hint">Revenue ÷ ad spend, as the ad platform reports it.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="roas-orders">Ad-driven orders per month</label>
+            <input id="roas-orders" name="orders" type="number" inputmode="numeric" min="0" step="1" value="300" />
+            <p class="hint">Only the orders the ads produced — not organic or repeat orders.</p>
+          </div>
+
+          <p class="form-note">
+            Fees are charged on the kept revenue, and the product cost is not recovered on refunded orders — the
+            conservative reading. Sales tax is excluded.
+          </p>
+        </form>
+
+        <aside class="card result" aria-live="polite" aria-atomic="true">
+          <div class="result-hero">
+            <span class="result-label">Break-even ROAS</span>
+            <strong class="result-value" id="roas-breakeven">0.00×</strong>
+            <span class="result-sub" id="roas-breakeven-sub">—</span>
+          </div>
+
+          <div class="rate-badge">Target-profit ROAS <strong id="roas-target-roas">—</strong></div>
+
+          <div class="bar" id="roas-bar" aria-hidden="true">
+            <span class="seg seg-fees" data-seg="fees"></span>
+            <span class="seg seg-cost" data-seg="cost"></span>
+            <span class="seg seg-ads" data-seg="ads"></span>
+            <span class="seg seg-profit" data-seg="profit"></span>
+          </div>
+          <div class="legend">
+            <span><i class="dot dot-fees"></i>Fees</span>
+            <span><i class="dot dot-cost"></i>Product + shipping</span>
+            <span><i class="dot dot-ads"></i>Ads</span>
+            <span><i class="dot dot-profit"></i>Profit</span>
+          </div>
+
+          <dl class="rows">
+            <div><dt>Kept revenue per order</dt><dd id="roas-revenue">$0.00</dd></div>
+            <div><dt>Platform fees</dt><dd id="roas-fees">$0.00</dd></div>
+            <div><dt>Product cost</dt><dd id="roas-cogs-out">$0.00</dd></div>
+            <div><dt>Shipping you pay</dt><dd id="roas-shipcost-out">$0.00</dd></div>
+            <div><dt>Return cost</dt><dd id="roas-returns-out">$0.00</dd></div>
+            <div class="row-total"><dt>Contribution before ads</dt><dd id="roas-contribution">$0.00</dd></div>
+            <div><dt>Ad spend at your ROAS</dt><dd id="roas-adspend">$0.00</dd></div>
+            <div class="row-strong"><dt>Profit per order</dt><dd id="roas-profit">$0.00</dd></div>
+          </dl>
+
+          <div class="kpis kpis-4">
+            <div class="kpi">
+              <span class="kpi-label">Margin before ads</span>
+              <strong id="roas-kpi-margin">—</strong>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Profit margin after ads</span>
+              <strong id="roas-kpi-afterads">—</strong>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Max CPA</span>
+              <strong id="roas-kpi-maxcpa">—</strong>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Monthly ad spend</span>
+              <strong id="roas-kpi-adspend">—</strong>
+            </div>
+          </div>
+
+          <p class="projection" id="roas-projection" hidden>—</p>
+          <p class="warn" id="roas-warn" hidden></p>
+          <button class="btn btn-copy" type="button" id="roas-copy" data-copy="roas">Copy results</button>
+          <p class="result-note" id="roas-note"></p>
+        </aside>
+      </div>
+
+      <details class="explain">
+        <summary>How break-even ROAS and max CPA are derived</summary>
+        <p>
+          Kept revenue = (price + shipping) × (1 − return rate). Contribution = kept revenue − platform fees − product
+          cost − shipping − return postage × return rate. <strong>Break-even ROAS = kept revenue ÷ contribution</strong>,
+          which is the same as 1 ÷ the margin before ads, and <strong>max CPA = contribution</strong>. Profit at a given
+          ROAS = contribution − kept revenue ÷ ROAS.
+        </p>
+        <p>
+          The target-profit figure asks a different question: how much room the ads may take while still leaving a chosen
+          share of revenue as profit. Target ROAS = 1 ÷ (margin − target margin). If the margin before ads is below the
+          target, no ROAS can deliver it — the price or the costs have to change first.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="examples">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>Three products, three break-even ROAS</h2>
+        <p>Same formula, very different ad ceilings — the physical product with postage and returns is the one that struggles.</p>
+      </header>
+      <div class="example-grid">
+        <article class="example">
+          <h3>POD T-shirt · $32 + $5 shipping</h3>
+          <p class="example-sub">$12.50 cost · $5 postage · 3% returns · ROAS 3.0×</p>
+          <dl>
+            <div><dt>Margin before ads</dt><dd>43.2%</dd></div>
+            <div><dt>Break-even ROAS</dt><dd>2.32×</dd></div>
+            <div><dt>ROAS for 15% profit</dt><dd>3.55×</dd></div>
+            <div><dt>Profit per order at 3.0×</dt><dd class="best">$3.52</dd></div>
+          </dl>
+        </article>
+        <article class="example">
+          <h3>Skincare · $48, free shipping</h3>
+          <p class="example-sub">$11 cost · $4.20 postage · 8% returns · ROAS 4.5×</p>
+          <dl>
+            <div><dt>Margin before ads</dt><dd>59.0%</dd></div>
+            <div><dt>Break-even ROAS</dt><dd>1.70×</dd></div>
+            <div><dt>ROAS for 15% profit</dt><dd>2.27×</dd></div>
+            <div><dt>Profit per order at 4.5×</dt><dd class="best">$16.24</dd></div>
+          </dl>
+        </article>
+        <article class="example">
+          <h3>Digital guide · $99</h3>
+          <p class="example-sub">No product cost · 3% card fee · 2% refunds · ROAS 6.0×</p>
+          <dl>
+            <div><dt>Margin before ads</dt><dd>97.0%</dd></div>
+            <div><dt>Break-even ROAS</dt><dd>1.03×</dd></div>
+            <div><dt>ROAS for 40% profit</dt><dd>1.75×</dd></div>
+            <div><dt>Profit per order at 6.0×</dt><dd class="best">$77.94</dd></div>
+          </dl>
+        </article>
+      </div>
+      <p class="fineprint">
+        Monthly volume, taxes and any affiliate commission are left out; the return rate reduces revenue and adds the
+        return postage. Numbers rounded to the cent.
+      </p>
+    </div>
+  </section>
+
+  <section class="section alt" id="formulas">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>The five numbers, and what each one is for</h2>
+        <p>Every figure on this page comes from these formulas — no platform-specific black box.</p>
+      </header>
+
+      <div class="table-wrap">
+        <table class="rates">
+          <thead>
+            <tr><th scope="col">Metric</th><th scope="col">Formula</th><th scope="col">What it answers</th></tr>
+          </thead>
+          <tbody>
+        <tr><th scope="row">Contribution before ads</th><td>kept revenue − product cost − shipping − platform fees − return cost</td><td>The cash one order leaves before you pay for traffic.</td></tr>
+        <tr><th scope="row">Margin before ads</th><td>contribution ÷ kept revenue</td><td>The share of each revenue dollar that is available for ads.</td></tr>
+        <tr><th scope="row">Break-even ROAS</th><td>kept revenue ÷ contribution = 1 ÷ margin</td><td>The lowest ROAS at which ad spend is still neutral.</td></tr>
+        <tr><th scope="row">Target-profit ROAS</th><td>1 ÷ (margin − target profit margin)</td><td>The ROAS that also leaves the profit share you want.</td></tr>
+        <tr><th scope="row">Max CPA</th><td>contribution per order</td><td>The highest cost per acquisition that still adds profit.</td></tr>
+        <tr><th scope="row">Profit at a given ROAS</th><td>contribution − (kept revenue ÷ ROAS)</td><td>What a single ad-driven order earns at your current ROAS.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fineprint">
+        ROAS is revenue ÷ ad spend; ACOS is its reciprocal, ad spend ÷ revenue. Amazon Ads reports ACOS, so divide 100 by
+        the ACOS to get the ROAS figure this page uses.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="reading">
+    <div class="wrap narrow">
+      <header class="section-head">
+        <h2>Reading the gap between actual and break-even</h2>
+      </header>
+      <p class="lede">
+        A campaign at 3.0× ROAS on a 2.32× break-even leaves 0.68× of headroom — $3.53 on the T-shirt example, about 10%
+        of revenue. That is the number to defend when a platform suggests raising bids: the suggested bid is priced off
+        competitors, not off your contribution.
+      </p>
+      <p class="lede">
+        When the actual ROAS sits below break-even, the fix is rarely “better creative”. It is usually price, pack size or
+        cost: a $4 price rise on the same order moves break-even from 2.32× to 2.02×, while cutting the return rate from 8%
+        to 4% does about as much on the skincare example. Change the input before you change the budget.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap narrow">
+      <header class="section-head">
+        <h2>ROAS and ad spend questions, answered</h2>
+        <p>Break-even, target ROAS, returns and the difference between ROAS and ACOS.</p>
+      </header>
+
+      <div class="faq">
+        <details>
+          <summary>What is break-even ROAS?</summary>
+          <p>The return on ad spend at which ad profit is exactly zero — the ad-attributed revenue divided by the contribution that order leaves before ads. If an order keeps $15.49 of $35.89 in revenue, break-even ROAS is 35.89 ÷ 15.49 = 2.32×. Spend less than that per order and the ads pay; spend more and they eat into the product margin.</p>
+        </details>
+        <details>
+          <summary>Is break-even ROAS just 1 ÷ margin?</summary>
+          <p>Yes, when margin is measured against the same revenue the ROAS uses. A 43% margin before ads breaks even at 1 ÷ 0.43 = 2.32×. The trap is mixing bases: a 43% margin on the item price is not the same as 43% of the order total once shipping is included, so keep both numbers on the same revenue line.</p>
+        </details>
+        <details>
+          <summary>Should ROAS use revenue before or after returns?</summary>
+          <p>After. Returned orders refund revenue but rarely refund the product cost, the outbound postage or the return postage, so the ad spend that produced them bought nothing. Folding the return rate into revenue before calculating the margin raises break-even ROAS — which is correct, because you are paying for orders you do not keep.</p>
+        </details>
+        <details>
+          <summary>Why is my break-even ROAS so high?</summary>
+          <p>Three usual reasons: a low price against fixed fees, a product cost above 35–40% of revenue, or a return rate that quietly removes a fifth of the contribution. A $20 product with $8 of cost and $3.50 of fees keeps only $8.50, so break-even ROAS is already 2.35× before any returns are counted.</p>
+        </details>
+        <details>
+          <summary>What counts as a good ROAS?</summary>
+          <p>Only your own break-even number does. A 4× ROAS is excellent on a 60% margin product and a loss on a 20% margin one. Compare the actual ROAS with the break-even figure on this page: the gap between them is the profit, and the goal is to widen the gap, not to chase a number someone quoted online.</p>
+        </details>
+        <details>
+          <summary>What is the difference between ROAS and ACOS?</summary>
+          <p>ROAS puts revenue on top and spend underneath; ACOS swaps them, so 4× and 25% are one campaign described twice. Amazon Ads quotes ACOS by default while most social and search platforms quote ROAS, so before agreeing a target, confirm which of the two your media buyer is talking about — and convert with ROAS = 100 ÷ ACOS%.</p>
+        </details>
+        <details>
+          <summary>How is the target-profit ROAS different from break-even?</summary>
+          <p>Break-even leaves $0 after ads; the target version leaves the profit share you choose. Target ROAS = 1 ÷ (margin before ads − target profit margin). On a 43.2% margin with a 15% profit goal, that is 1 ÷ 0.282 = 3.55×. It is the number to put in a bidding target when you want the ads to pay for more than themselves.</p>
+        </details>
+        <details>
+          <summary>What is max CPA and how do I use it?</summary>
+          <p>The most you can pay to acquire one order before it stops being profitable — the contribution per order. On a $35.89 order with $15.49 of contribution, any cost per acquisition below $15.49 adds profit. Use it as the bid ceiling in manual campaigns, or compare it with the cost per purchase your ad platform reports.</p>
+        </details>
+        <details>
+          <summary>Does this work for Amazon, Meta and Google ads?</summary>
+          <p>Yes — the maths is platform-independent. Enter the fees each channel charges (referral fees on Amazon, card fees on your own store, nothing on a pure affiliate sale), the product and shipping cost, the return rate, and the ROAS the platform reports. For Amazon Ads, ACOS is the number you have; divide 100 by it to get the ROAS to enter here.</p>
+        </details>
+        <details>
+          <summary>How many orders should I enter for the monthly figure?</summary>
+          <p>The number of ad-driven orders, not total orders. If half your orders come from organic search or repeat buyers, enter only the ad-attributed half, otherwise the monthly profit projection flatters the campaign.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section alt" id="more">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>More free calculators</h2>
+        <p>Every calculator runs in your browser, free, with no sign-up.</p>
+      </header>
+      <div class="cards link-cards">
+        <a class="res-card" href="etsy-fee-calculator.html">
+          <span class="res-tag">Etsy</span>
+          <h3>Etsy fee calculator</h3>
+          <p>Listing, 6.5% transaction, 3% + $0.25 processing and Offsite Ads, itemized per order.</p>
+          <span class="res-link">Open calculator →</span>
+        </a>
+        <a class="res-card" href="kdp-royalty-calculator.html">
+          <span class="res-tag">Amazon KDP</span>
+          <h3>KDP royalty calculator</h3>
+          <p>Paperback printing cost and the 50% or 60% royalty band, with a full printing-cost table.</p>
+          <span class="res-link">Open calculator →</span>
+        </a>
+        <a class="res-card" href="amazon-fba-calculator.html">
+          <span class="res-tag">Amazon FBA</span>
+          <h3>Amazon FBA calculator</h3>
+          <p>Referral fee, the 2026 fulfillment fee by size and weight, storage and profit per unit.</p>
+          <span class="res-link">Open calculator →</span>
+        </a>
+        <a class="res-card" href="ebay-fee-calculator.html">
+          <span class="res-tag">eBay</span>
+          <h3>eBay fee calculator</h3>
+          <p>Final value fee by category, the per-order fee and Promoted Listings, per sale.</p>
+          <span class="res-link">Open calculator →</span>
+        </a>
+        <a class="res-card" href="shopify-fee-calculator.html">
+          <span class="res-tag">Shopify</span>
+          <h3>Shopify fee calculator</h3>
+          <p>Card rates, the 30¢ per-order fee and third-party gateway costs, plan by plan.</p>
+          <span class="res-link">Open calculator →</span>
+        </a>
+        <a class="res-card" href="tiktok-shop-fee-calculator.html">
+          <span class="res-tag">TikTok Shop</span>
+          <h3>TikTok Shop fee calculator</h3>
+          <p>Referral fee, affiliate commission and what is left after fulfilment.</p>
+          <span class="res-link">Open calculator →</span>
+        </a>
+        <a class="res-card" href="index.html#pod">
+          <span class="res-tag">Print on demand</span>
+          <h3>POD margin &amp; ROAS calculator</h3>
+          <p>Contribution per order and the break-even ROAS your ads have to beat.</p>
+          <span class="res-link">Open calculator →</span>
+        </a>
+        <a class="res-card" href="index.html">
+          <span class="res-tag">Hub</span>
+          <h3>All calculators</h3>
+          <p>The overview page: every tool, the fee sources table and the seller FAQ.</p>
+          <span class="res-link">Open calculator →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="design-tools">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>Design assets for these listings</h2>
+        <p>Commercial-use fonts, graphics and coloring-book interiors you can sell on Etsy, KDP and POD.</p>
+      </header>
+
+      <div class="cards link-cards">
+        <a class="res-card" href="https://www.creativefabrica.com/ref/30789207/" data-aff="creative-fabrica" rel="sponsored noopener" target="_blank">
+          <span class="res-tag">Design assets</span>
+          <h3>Creative Fabrica</h3>
+          <p>Commercial-use fonts, graphics and full coloring-book bundles for KDP and POD.</p>
+          <span class="res-link">Browse assets →</span>
+        </a>
+      </div>
+      <p class="fineprint">This is an affiliate link: it costs you nothing and never changes the numbers in the calculators.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" data-ad-slot="footer" aria-hidden="true">
+      <span>Advertisement</span>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <a class="brand brand-footer" href="./">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="#ffffff" opacity="0.14"></rect>
+          <path d="M9 22V10h3.1l3.9 6.4L19.9 10H23v12h-3v-6.8L16.9 21h-1.8L12 15.2V22H9Z" fill="#ffffff"></path>
+        </svg>
+        <span class="brand-text">Seller Margin Hub</span>
+      </a>
+      <p class="footer-note">Free profit calculators for people who sell things online.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="etsy-fee-calculator.html">Etsy fees</a>
+      <a href="kdp-royalty-calculator.html">KDP royalty</a>
+      <a href="amazon-fba-calculator.html">Amazon FBA</a>
+      <a href="ebay-fee-calculator.html">eBay fees</a>
+      <a href="shopify-fee-calculator.html">Shopify fees</a>
+      <a href="tiktok-shop-fee-calculator.html">TikTok Shop fees</a>
+      <a href="roas-break-even-calculator.html">Break-even ROAS</a>
+      <a href="index.html#pod">POD margin</a>
+      <a href="index.html#sources">Fee sources</a>
+    </nav>
+  </div>
+  <div class="wrap footer-legal">
+    <p>
+      Independent tool. Not affiliated with, endorsed by, or sponsored by Etsy, Inc.,
+      Amazon.com, Inc., Shopify Inc. or TikTok. Rates are estimates based on published fee
+      schedules and may change.
+    </p>
+    <p>© <span id="year">2026</span> Seller Margin Hub</p>
+  </div>
+</footer>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -585,6 +585,412 @@
     return base - base * o.referralRate - price * o.affiliateRate - o.cogs - o.shippingCost - o.adSpend;
   }
 
+  /* ----------------------------------------------------------------- eBay */
+  /* Source: ebay.com Seller Center — Understanding selling fees, and the
+   * Selling fees help page (US, read 2026-12-10):
+   *   Most categories        13.6% up to $7,500 per item, 2.35% above
+   *   Books, movies, music   15.3% up to $7,500 per item, 2.35% above
+   *   Trading cards          13.25% up to $7,500 per item, 2.35% above
+   *   Sneakers over $150     8% of the sale, no per-order fee
+   *   Jewelry & watches      15% up to $5,000, then 9% of the whole sale
+   *   Per-order fee          $0.30 for orders of $10.00 or less, $0.40 above
+   *   Insertion fee          first 250 listings a month free, then $0.35
+   *   Promoted Listings      seller-set ad rate on the total sale, charged
+   *                          only when the promoted item sells
+   * The fee base is the total amount of the sale: item + handling + shipping
+   * charged to the buyer (and sales tax, which this tool leaves out).      */
+  var EBAY = {
+    CATEGORIES: {
+      most: { label: 'Most categories', rate: 0.136, threshold: 7500, above: 0.0235 },
+      books: { label: 'Books, movies & music', rate: 0.153, threshold: 7500, above: 0.0235 },
+      trading: { label: 'Trading cards', rate: 0.1325, threshold: 7500, above: 0.0235 },
+      sneakers: { label: 'Sneakers over $150', rate: 0.08, threshold: 150, noPerOrder: true },
+      jewelry: { label: 'Jewelry & watches', rate: 0.15, threshold: 5000, above: 0.09 },
+      custom: { label: 'Custom category rate', rate: 0.136, threshold: 7500, above: 0.0235 }
+    },
+    PER_ORDER_LOW: 0.3,
+    PER_ORDER_HIGH: 0.4,
+    PER_ORDER_BREAK: 10,
+    INSERTION_FEE: 0.35
+  };
+
+  /* One item's fee parts at a given sale total (item + shipping charged). */
+  function ebayFees(o) {
+    var cat = EBAY.CATEGORIES[o.category] || EBAY.CATEGORIES.most;
+    var total = o.total;
+    var rate = cat.rate;
+    if (o.category === 'custom') rate = o.customRate;
+
+    var fvf;
+    if (o.category === 'sneakers' && total < cat.threshold) {
+      /* Under $150 the normal most-categories rate applies. */
+      var base = EBAY.CATEGORIES.most;
+      fvf = Math.min(total, base.threshold) * base.rate;
+      if (total > base.threshold) fvf += (total - base.threshold) * base.above;
+    } else if (o.category === 'jewelry') {
+      /* 15% up to $5,000, but 9% on the whole sale once it is above $5,000. */
+      fvf = total <= cat.threshold ? total * rate : total * cat.above;
+    } else if (cat.above !== undefined && o.category !== 'custom') {
+      fvf = Math.min(total, cat.threshold) * rate;
+      if (total > cat.threshold) fvf += (total - cat.threshold) * cat.above;
+    } else {
+      fvf = total * rate;
+    }
+
+    var noPerOrder = o.category === 'sneakers' && total >= cat.threshold;
+    var perOrder = noPerOrder ? 0 : total <= EBAY.PER_ORDER_BREAK ? EBAY.PER_ORDER_LOW : EBAY.PER_ORDER_HIGH;
+    var ad = total * o.adRate;
+    var insertion = o.includeInsertion ? EBAY.INSERTION_FEE : 0;
+
+    return {
+      category: o.category,
+      rate: rate,
+      fvf: fvf,
+      perOrder: perOrder,
+      noPerOrder: noPerOrder,
+      ad: ad,
+      insertion: insertion,
+      totalFees: fvf + perOrder + ad + insertion
+    };
+  }
+
+  function calcEbay(input) {
+    var category = EBAY.CATEGORIES[input.category] ? input.category : 'most';
+    var o = {
+      category: category,
+      customRate: clamp0(num(input.customRate)) / 100,
+      total: clamp0(num(input.price)) + clamp0(num(input.shipping)),
+      price: clamp0(num(input.price)),
+      shipping: clamp0(num(input.shipping)),
+      cogs: clamp0(num(input.cogs)),
+      shippingCost: clamp0(num(input.shippingCost)),
+      adRate: clamp0(num(input.adRate)) / 100,
+      includeInsertion: !!input.includeInsertion
+    };
+    var f = ebayFees(o);
+    var net = o.total - f.totalFees - o.cogs - o.shippingCost;
+    var marginPct = o.price > 0 ? net / o.price : null;
+    var effectiveFeePct = o.total > 0 ? f.totalFees / o.total : null;
+
+    var warnings = [];
+    if (o.total <= 0) warnings.push('Enter an item price to see the fees.');
+    if (o.category === 'sneakers' && o.total > 0 && o.total < 150) {
+      warnings.push('Below $150 a sneaker sale pays the most-categories rate (13.6% + the per-order fee), not the 8% sneaker rate.');
+    }
+    if (net < 0) warnings.push('This sale loses money after fees and your costs.');
+
+    /* Break-even item price: where net = 0 with shipping charged held fixed. */
+    var breakEven = null;
+    var atZero = bisect(function (p) {
+      return ebayNetAt(p, o);
+    }, 0, 100000);
+    if (isFinite(atZero) && atZero > 0) {
+      breakEven = Math.max(0, round2(atZero));
+      var guard = 0;
+      while (ebayNetAt(breakEven, o) < 0 && guard < 10) {
+        breakEven = round2(breakEven + 0.01);
+        guard++;
+      }
+    } else if (atZero <= 0) {
+      breakEven = 0;
+    }
+
+    /* Highest Promoted Listings ad rate that still leaves $0 profit. */
+    var headroom = o.total - f.fvf - f.perOrder - f.insertion - o.cogs - o.shippingCost;
+    var maxAdRate = o.total > 0 ? headroom / o.total : null;
+
+    return {
+      category: category,
+      categoryLabel: (EBAY.CATEGORIES[category] || EBAY.CATEGORIES.most).label,
+      total: o.total,
+      price: o.price,
+      shipping: o.shipping,
+      cogs: o.cogs,
+      shippingCost: o.shippingCost,
+      rate: f.rate,
+      fvf: f.fvf,
+      perOrder: f.perOrder,
+      noPerOrder: f.noPerOrder,
+      ad: f.ad,
+      adRate: o.adRate,
+      insertion: f.insertion,
+      totalFees: f.totalFees,
+      net: net,
+      marginPct: marginPct,
+      effectiveFeePct: effectiveFeePct,
+      breakEvenPrice: breakEven,
+      maxAdRate: maxAdRate,
+      warnings: warnings
+    };
+  }
+
+  function ebayNetAt(price, o) {
+    var f = ebayFees({
+      category: o.category,
+      customRate: o.customRate,
+      total: price + o.shipping,
+      adRate: o.adRate,
+      includeInsertion: o.includeInsertion
+    });
+    return price + o.shipping - f.totalFees - o.cogs - o.shippingCost;
+  }
+
+  /* -------------------------------------------------------- Amazon FBA */
+  /* Sources: sell.amazon.com/pricing (referral fees, US, read 2026-12-10) and
+   * the 2026 US FBA fulfillment rate card effective 15 January 2026, with the
+   * 3.5% fuel and logistics surcharge added to fulfillment fees since 17 April
+   * 2026 and the holiday peak card (15 Oct 2026 – 14 Jan 2027). Standard-size
+   * tiers only; bulky and extra-large units are outside this calculator.
+   * Fulfillment fee table: [max oz in band] -> [under $10, $10–$50, over $50]. */
+  var FBA = {
+    REFERRAL_MIN: 0.3,
+    SURCHARGE: 0.035,
+    PRO_MONTHLY: 39.99,
+    INDIVIDUAL_PER_ITEM: 0.99,
+    CLOSING_FEE_MEDIA: 1.8,
+    CATEGORIES: {
+      most: { label: 'Most categories', rate: 0.15, closing: 0 },
+      electronics: { label: 'Consumer electronics & computers', rate: 0.08, closing: 0 },
+      automotive: { label: 'Automotive & industrial', rate: 0.12, closing: 0 },
+      clothing: { label: 'Clothing & accessories (over $20)', rate: 0.17, closing: 0 },
+      media: { label: 'Books, music, video', rate: 0.15, closing: 1.8 },
+      accessories: { label: 'Amazon Device Accessories', rate: 0.45, closing: 0 }
+    },
+    SMALL_STANDARD: {
+      bands: [2, 4, 6, 8, 10, 12, 14, 16],
+      rates: [
+        [2.43, 3.32, 3.58], [2.49, 3.42, 3.68], [2.56, 3.45, 3.71], [2.66, 3.54, 3.8],
+        [2.77, 3.68, 3.94], [2.82, 3.78, 4.04], [2.92, 3.91, 4.17], [2.95, 3.96, 4.22]
+      ]
+    },
+    LARGE_STANDARD: {
+      bands: [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48],
+      rates: [
+        [2.91, 3.73, 3.99], [3.13, 3.95, 4.21], [3.38, 4.2, 4.46], [3.78, 4.6, 4.86],
+        [4.22, 5.04, 5.3], [4.6, 5.42, 5.68], [4.75, 5.57, 5.83], [5.0, 5.82, 6.08],
+        [5.1, 5.92, 6.18], [5.28, 6.1, 6.36], [5.44, 6.26, 6.52], [5.85, 6.67, 6.93]
+      ],
+      over: [6.15, 6.97, 7.23]
+    },
+    SMALL_STANDARD_PEAK: {
+      rates: [
+        [2.62, 3.51, 3.77], [2.68, 3.61, 3.87], [2.76, 3.65, 3.91], [2.86, 3.74, 4.0],
+        [2.98, 3.89, 4.15], [3.03, 3.99, 4.25], [3.14, 4.13, 4.39], [3.17, 4.18, 4.44]
+      ]
+    },
+    LARGE_STANDARD_PEAK: {
+      rates: [
+        [3.15, 3.97, 4.23], [3.39, 4.21, 4.47], [3.66, 4.48, 4.74], [4.07, 4.89, 5.15],
+        [4.52, 5.34, 5.6], [4.91, 5.73, 5.99], [5.07, 5.89, 6.15], [5.33, 6.15, 6.41],
+        [5.47, 6.29, 6.55], [5.67, 6.49, 6.75], [5.84, 6.66, 6.92], [6.26, 7.08, 7.34]
+      ],
+      over: [6.69, 7.51, 7.77]
+    },
+    STORAGE_PER_CUFT: { standard: [0.78, 2.4] }
+  };
+
+  /* Fulfillment fee before the surcharge, plus the band it used. */
+  function fbaFulfillment(o) {
+    var large = o.size === 'large';
+    var base = large ? FBA.LARGE_STANDARD : FBA.SMALL_STANDARD;
+    var peak = large ? FBA.LARGE_STANDARD_PEAK : FBA.SMALL_STANDARD_PEAK;
+    var table = o.peak ? peak.rates : base.rates;
+    var priceCol = o.price < 10 ? 0 : o.price <= 50 ? 1 : 2;
+    var weight = Math.max(0, o.weightOz);
+    var maxOz = large ? 48 : 16;
+
+    var fee = null;
+    var band = '';
+    for (var i = 0; i < base.bands.length; i++) {
+      if (weight <= base.bands[i]) {
+        fee = table[i][priceCol];
+        band = (i === 0 ? 'up to ' : 'over ' + base.bands[i - 1] + ' to ') + base.bands[i] + ' oz';
+        break;
+      }
+    }
+    if (fee === null) {
+      var overTable = o.peak ? peak.over : base.over;
+      fee = overTable[priceCol] + Math.ceil((weight - maxOz) / 4) * 0.08;
+      band = 'over ' + maxOz + ' oz (+$0.08 per 4 oz)';
+    }
+    return {
+      base: round2(fee),
+      band: band,
+      priceBand: o.price < 10 ? 'under $10' : o.price <= 50 ? '$10–$50' : 'over $50',
+      tier: large ? 'Large standard' : 'Small standard',
+      weightOz: weight,
+      overweight: weight > maxOz
+    };
+  }
+
+  function calcFba(input) {
+    var cat = FBA.CATEGORIES[input.category] || FBA.CATEGORIES.most;
+    var o = {
+      price: clamp0(num(input.price)),
+      cogs: clamp0(num(input.cogs)),
+      size: input.size === 'large' ? 'large' : 'small',
+      weightOz: clamp0(num(input.weightOz)),
+      category: input.category || 'most',
+      peak: !!input.peak,
+      surcharge: input.surcharge !== false,
+      storage: clamp0(num(input.storage)),
+      inbound: clamp0(num(input.inbound)),
+      plan: input.plan === 'individual' ? 'individual' : 'professional',
+      orders: clamp0(num(input.orders))
+    };
+    var fulfill = fbaFulfillment(o);
+    var referral = o.price > 0 ? Math.max(o.price * cat.rate, FBA.REFERRAL_MIN) : 0;
+    var fulfillment = round2(fulfill.base * (o.surcharge ? 1 + FBA.SURCHARGE : 1));
+    var closing = cat.closing;
+    var planFee = o.plan === 'individual'
+      ? FBA.INDIVIDUAL_PER_ITEM
+      : o.orders > 0 ? FBA.PRO_MONTHLY / o.orders : 0;
+    var totalFees = referral + fulfillment + closing + o.storage + o.inbound + planFee;
+    var net = o.price - totalFees - o.cogs;
+    var marginPct = o.price > 0 ? net / o.price : null;
+    var roi = o.cogs > 0 ? net / o.cogs : null;
+    var totalCost = o.cogs + totalFees;
+    var roiOnTotal = totalCost > 0 ? net / totalCost : null;
+
+    var warnings = [];
+    if (o.price <= 0) warnings.push('Enter a sale price to see the fees.');
+    if (o.size === 'small' && o.weightOz > 16) warnings.push('Small standard stops at 16 oz — at that weight Amazon bills the large-standard tier.');
+    if (o.size === 'large' && o.weightOz > 320) warnings.push('Over 20 lb the unit leaves standard size; bulky fees are not modelled here.');
+    if (net < 0) warnings.push('Fees and product cost are above the sale price — this unit loses money.');
+    if (o.plan === 'professional' && o.orders <= 0) warnings.push('Enter units sold per month to spread the $39.99 Professional subscription.');
+
+    var breakEven = null;
+    var atZero = bisect(function (p) {
+      return fbaNetAt(p, o);
+    }, 0, 100000);
+    if (isFinite(atZero) && atZero > 0) {
+      breakEven = Math.max(0, round2(atZero));
+      var guard = 0;
+      while (fbaNetAt(breakEven, o) < 0 && guard < 10) {
+        breakEven = round2(breakEven + 0.01);
+        guard++;
+      }
+    } else if (atZero <= 0) {
+      breakEven = 0;
+    }
+
+    return {
+      price: o.price,
+      cogs: o.cogs,
+      size: o.size,
+      weightOz: o.weightOz,
+      category: o.category,
+      categoryLabel: cat.label,
+      referralRate: cat.rate,
+      referral: referral,
+      fulfillmentBase: fulfill.base,
+      fulfillment: fulfillment,
+      band: fulfill.band,
+      tier: fulfill.tier,
+      priceBand: fulfill.priceBand,
+      surcharge: o.surcharge,
+      surchargeAmount: round2(fulfillment - fulfill.base),
+      peak: o.peak,
+      closing: closing,
+      storage: o.storage,
+      inbound: o.inbound,
+      plan: o.plan,
+      planFee: planFee,
+      orders: o.orders,
+      totalFees: totalFees,
+      net: net,
+      marginPct: marginPct,
+      roi: roi,
+      roiOnTotal: roiOnTotal,
+      breakEvenPrice: breakEven,
+      maxProductCost: o.price - totalFees,
+      monthlyProfit: o.orders > 0 ? net * o.orders : null,
+      warnings: warnings
+    };
+  }
+
+  function fbaNetAt(price, o) {
+    var cat = FBA.CATEGORIES[o.category] || FBA.CATEGORIES.most;
+    var fulfill = fbaFulfillment({ size: o.size, weightOz: o.weightOz, price: price, peak: o.peak });
+    var referral = price > 0 ? Math.max(price * cat.rate, FBA.REFERRAL_MIN) : 0;
+    var fulfillment = round2(fulfill.base * (o.surcharge ? 1 + FBA.SURCHARGE : 1));
+    var planFee = o.plan === 'individual'
+      ? FBA.INDIVIDUAL_PER_ITEM
+      : o.orders > 0 ? FBA.PRO_MONTHLY / o.orders : 0;
+    return price - referral - fulfillment - cat.closing - o.storage - o.inbound - planFee - o.cogs;
+  }
+
+  /* ------------------------------------------------------ Break-even ROAS */
+  /* Contribution before ads, break-even ROAS, target-profit ROAS and the
+   * maximum cost per acquisition. ROAS is ad-attributed revenue ÷ ad spend. */
+  function calcRoas(input) {
+    var price = clamp0(num(input.price));
+    var shipping = clamp0(num(input.shipping));
+    var cogs = clamp0(num(input.cogs));
+    var shippingCost = clamp0(num(input.shippingCost));
+    var feePct = clamp0(num(input.feePct)) / 100;
+    var fixedFee = clamp0(num(input.fixedFee));
+    var returnRate = Math.min(clamp0(num(input.returnRate)) / 100, 0.99);
+    var returnShipping = clamp0(num(input.returnShipping));
+    var targetMargin = Math.min(clamp0(num(input.targetMargin)) / 100, 0.99);
+    var actualRoas = clamp0(num(input.actualRoas));
+    var orders = clamp0(num(input.orders));
+
+    var grossRevenue = price + shipping;
+    var revenue = grossRevenue * (1 - returnRate);
+    var fees = revenue * feePct + fixedFee;
+    var returnsCost = returnShipping * returnRate;
+    var totalCosts = cogs + shippingCost + fees + returnsCost;
+    var contribution = revenue - totalCosts;
+    var marginPct = revenue > 0 ? contribution / revenue : null;
+
+    var breakEvenRoas = contribution > 0 ? revenue / contribution : null;
+    var targetRoas = null;
+    if (contribution > targetMargin * revenue && revenue > 0) {
+      targetRoas = revenue / (contribution - targetMargin * revenue);
+    }
+    var maxCpa = Math.max(0, contribution);
+
+    var adSpendPerOrder = actualRoas > 0 ? revenue / actualRoas : null;
+    var profitPerOrder = adSpendPerOrder === null ? null : contribution - adSpendPerOrder;
+    var profitMargin = profitPerOrder !== null && revenue > 0 ? profitPerOrder / revenue : null;
+    var monthlyRevenue = orders > 0 ? revenue * orders : null;
+    var monthlyAdSpend = orders > 0 && adSpendPerOrder !== null ? adSpendPerOrder * orders : null;
+    var monthlyProfit = orders > 0 && profitPerOrder !== null ? profitPerOrder * orders : null;
+
+    var warnings = [];
+    if (revenue <= 0) warnings.push('Enter a price to see the margin.');
+    if (contribution <= 0) warnings.push('Contribution before ads is zero or negative — no ad spend can be profitable at this price.');
+    if (profitPerOrder !== null && profitPerOrder < 0) warnings.push('At this ROAS the ads spend more than the order contributes: every ad-driven order loses money.');
+    if (orders <= 0) warnings.push('Enter your monthly order volume for the monthly projection.');
+
+    return {
+      grossRevenue: grossRevenue,
+      revenue: revenue,
+      returnRate: returnRate,
+      fees: fees,
+      cogs: cogs,
+      shippingCost: shippingCost,
+      returnsCost: returnsCost,
+      totalCosts: totalCosts,
+      contribution: contribution,
+      marginPct: marginPct,
+      breakEvenRoas: breakEvenRoas,
+      targetMargin: targetMargin,
+      targetRoas: targetRoas,
+      maxCpa: maxCpa,
+      actualRoas: actualRoas > 0 ? actualRoas : null,
+      adSpendPerOrder: adSpendPerOrder,
+      profitPerOrder: profitPerOrder,
+      profitMargin: profitMargin,
+      orders: orders,
+      monthlyRevenue: monthlyRevenue,
+      monthlyAdSpend: monthlyAdSpend,
+      monthlyProfit: monthlyProfit,
+      warnings: warnings
+    };
+  }
+
   /* ------------------------------------------------------------------ POD */
   function calcPod(input) {
     var price = clamp0(num(input.price));
@@ -650,6 +1056,14 @@
     shopifyNetAt: shopifyNetAt,
     calcTiktok: calcTiktok,
     tiktokNetAt: tiktokNetAt,
+    EBAY: EBAY,
+    calcEbay: calcEbay,
+    ebayNetAt: ebayNetAt,
+    FBA: FBA,
+    calcFba: calcFba,
+    fbaFulfillment: fbaFulfillment,
+    fbaNetAt: fbaNetAt,
+    calcRoas: calcRoas,
     calcPod: calcPod
   };
 });

@@ -647,6 +647,326 @@
     return lines.join('\n');
   }
 
+  /* ---------------------------------------------------------------- eBay */
+
+  function readEbay() {
+    return {
+      category: $('ebay-category').value,
+      customRate: val('ebay-custom-rate'),
+      price: val('ebay-price'),
+      shipping: val('ebay-shipping'),
+      cogs: val('ebay-cogs'),
+      shippingCost: val('ebay-shipcost'),
+      adRate: val('ebay-adrate'),
+      includeInsertion: $('ebay-insertion').checked
+    };
+  }
+
+  function renderEbay() {
+    if (!has('ebay-form')) return;
+    var customBlock = document.querySelector('[data-ebay-custom]');
+    if (customBlock) customBlock.hidden = $('ebay-category').value !== 'custom';
+
+    var input = readEbay();
+    var r = C.calcEbay(input);
+
+    setText('ebay-net', money(r.net));
+    toggleClass($('ebay-net'), 'is-negative', r.net < 0);
+    setText('ebay-margin', r.marginPct === null
+      ? 'Enter an item price'
+      : pct(r.marginPct) + ' margin on item price · ' + money(r.net) + ' per sale');
+
+    setText('ebay-total', money(r.total));
+    setText('ebay-fvf-label', pct(r.rate, r.category === 'trading' ? 2 : 1) + ' on ' + money(r.total));
+    setText('ebay-fvf', money(r.fvf));
+    setText('ebay-perorder', r.noPerOrder ? '— (not charged)' : money(r.perOrder));
+    setText('ebay-adfee', money(r.ad));
+    setText('ebay-insertion-fee', money(r.insertion));
+    setText('ebay-total-fees', money(r.totalFees));
+    setText('ebay-cogs-out', money(r.cogs));
+    setText('ebay-shipcost-out', money(r.shippingCost));
+    setText('ebay-net-2', money(r.net));
+
+    setText('ebay-kpi-margin', r.marginPct === null ? '—' : pct(r.marginPct));
+    setText('ebay-kpi-fee', r.effectiveFeePct === null ? '—' : pct(r.effectiveFeePct));
+    setText('ebay-kpi-breakeven', r.breakEvenPrice === null ? '—' : money(r.breakEvenPrice));
+    setText('ebay-kpi-maxad', r.maxAdRate === null ? '—' : pct(Math.max(0, r.maxAdRate)));
+
+    barSegments('ebay-bar', {
+      fees: r.totalFees,
+      cost: r.cogs + r.shippingCost,
+      profit: Math.max(0, r.net)
+    });
+
+    var warn = $('ebay-warn');
+    if (warn) {
+      warn.hidden = r.warnings.length === 0;
+      warn.textContent = r.warnings.join(' ');
+    }
+
+    var notes = [];
+    notes.push(r.categoryLabel + ': ' + pct(r.rate, r.category === 'trading' ? 2 : 1) + ' final value fee' +
+      (r.noPerOrder ? ', no per-order fee' : ', plus ' + money(r.perOrder) + ' per order') + '.');
+    if (r.breakEvenPrice !== null && r.breakEvenPrice > 0) {
+      notes.push('Break-even at ' + money(r.breakEvenPrice) + ' per item with the same shipping.');
+    }
+    setText('ebay-note', notes.join(' '));
+  }
+
+  ['ebay-price', 'ebay-shipping', 'ebay-cogs', 'ebay-shipcost', 'ebay-adrate', 'ebay-custom-rate'].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener('input', renderEbay);
+  });
+  ['ebay-category', 'ebay-insertion'].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener('change', renderEbay);
+  });
+
+  function ebaySummary() {
+    var input = readEbay();
+    var r = C.calcEbay(input);
+    var lines = [
+      'eBay sale profit — Seller Margin Hub',
+      r.categoryLabel + ' · buyer pays ' + money(r.total) + ' (item ' + money(r.price) + ' + shipping ' + money(r.shipping) + ')',
+      'Final value fee (' + pct(r.rate, r.category === 'trading' ? 2 : 1) + '): ' + money(r.fvf),
+      'Per-order fee: ' + (r.noPerOrder ? 'not charged' : money(r.perOrder)),
+      'Promoted Listings ad fee (' + pct(r.adRate, 1) + '): ' + money(r.ad),
+      'Insertion fee: ' + money(r.insertion),
+      'Total eBay fees: ' + money(r.totalFees),
+      'Product cost: ' + money(r.cogs) + ' | Shipping cost: ' + money(r.shippingCost),
+      'Net profit: ' + money(r.net) + ' (' + pct(r.marginPct) + ' margin on item price)',
+      'Break-even price: ' + money(r.breakEvenPrice),
+      'Max Promoted Listings ad rate: ' + pct(r.maxAdRate)
+    ];
+    return lines.join('\n');
+  }
+
+  /* ------------------------------------------------------------ Amazon FBA */
+
+  function readFba() {
+    return {
+      price: val('fba-price'),
+      cogs: val('fba-cogs'),
+      size: $('fba-size').value,
+      weightOz: val('fba-weight'),
+      category: $('fba-category').value,
+      peak: $('fba-peak').checked,
+      surcharge: $('fba-surcharge').checked,
+      storage: val('fba-storage'),
+      inbound: val('fba-inbound'),
+      plan: $('fba-plan').value,
+      orders: val('fba-orders')
+    };
+  }
+
+  function renderFba() {
+    if (!has('fba-form')) return;
+    var input = readFba();
+    var r = C.calcFba(input);
+
+    setText('fba-net', money(r.net));
+    toggleClass($('fba-net'), 'is-negative', r.net < 0);
+    setText('fba-margin', r.marginPct === null
+      ? 'Enter a sale price'
+      : pct(r.marginPct) + ' margin on price · ' + money(r.net) + ' per unit');
+    setText('fba-badge', r.tier + ' · ' + r.band + ' · ' + r.priceBand);
+
+    setText('fba-referral-label', pct(r.referralRate, 1) + ' of ' + money(r.price));
+    setText('fba-referral', money(r.referral));
+    setText('fba-fulfillment-label', r.tier.toLowerCase() + ', ' + r.band);
+    setText('fba-fulfillment', money(r.fulfillmentBase));
+    setText('fba-surcharge-out', money(r.surchargeAmount));
+    var surchargeRow = $('fba-surcharge-row');
+    if (surchargeRow) surchargeRow.hidden = !r.surcharge;
+    var peakBadge = $('fba-peak-badge');
+    if (peakBadge) peakBadge.hidden = !r.peak;
+
+    setText('fba-closing', money(r.closing));
+    var closingRow = $('fba-closing-row');
+    if (closingRow) closingRow.hidden = r.closing === 0;
+    setText('fba-storage-out', money(r.storage));
+    setText('fba-inbound-out', money(r.inbound));
+    setText('fba-plan-out', money(r.planFee));
+    setText('fba-total-fees', money(r.totalFees));
+    setText('fba-cogs-out', money(r.cogs));
+    setText('fba-net-2', money(r.net));
+
+    setText('fba-kpi-margin', r.marginPct === null ? '—' : pct(r.marginPct));
+    setText('fba-kpi-roi', r.roiOnTotal === null ? '—' : pct(r.roiOnTotal));
+    setText('fba-kpi-breakeven', r.breakEvenPrice === null ? '—' : money(r.breakEvenPrice));
+    setText('fba-kpi-maxcogs', money(r.maxProductCost));
+
+    barSegments('fba-bar', {
+      fees: r.totalFees,
+      cost: r.cogs,
+      profit: Math.max(0, r.net)
+    });
+
+    var projection = $('fba-projection');
+    if (projection) {
+      if (r.orders > 0 && r.monthlyProfit !== null) {
+        projection.hidden = false;
+        projection.innerHTML = 'At <b>' + Math.round(r.orders) + '</b> units a month: <b>' +
+          money(r.monthlyProfit) + '</b> profit' +
+          (r.plan === 'professional' ? ' after the $39.99 Professional subscription' : '') + '.';
+      } else {
+        projection.hidden = true;
+      }
+    }
+
+    var warn = $('fba-warn');
+    if (warn) {
+      warn.hidden = r.warnings.length === 0;
+      warn.textContent = r.warnings.join(' ');
+    }
+
+    var note = 'Fulfillment $' + r.fulfillmentBase.toFixed(2) +
+      (r.surcharge ? ' + 3.5% fuel surcharge = $' + r.fulfillment.toFixed(2) : ' with the surcharge switched off') +
+      (r.peak ? ' (holiday peak card)' : '') + '.';
+    setText('fba-note', note);
+  }
+
+  ['fba-price', 'fba-cogs', 'fba-weight', 'fba-storage', 'fba-inbound', 'fba-orders'].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener('input', renderFba);
+  });
+  ['fba-size', 'fba-category', 'fba-plan', 'fba-peak', 'fba-surcharge'].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener('change', renderFba);
+  });
+
+  function fbaSummary() {
+    var input = readFba();
+    var r = C.calcFba(input);
+    var lines = [
+      'Amazon FBA profit per unit — Seller Margin Hub',
+      r.categoryLabel + ' · ' + r.tier + ' · ' + r.band + ' · ' + r.priceBand + ' · sale price ' + money(r.price),
+      'Referral fee (' + pct(r.referralRate, 1) + '): ' + money(r.referral),
+      'FBA fulfillment fee: ' + money(r.fulfillmentBase) +
+        (r.surcharge ? ' + surcharge ' + money(r.surchargeAmount) + ' = ' + money(r.fulfillment) : ''),
+      r.closing > 0 ? 'Closing fee: ' + money(r.closing) : null,
+      'Storage: ' + money(r.storage) + ' | Inbound placement: ' + money(r.inbound),
+      'Plan cost per unit: ' + money(r.planFee),
+      'Total Amazon fees: ' + money(r.totalFees),
+      'Product cost: ' + money(r.cogs),
+      'Net profit: ' + money(r.net) + ' (' + pct(r.marginPct) + ' margin, ' + pct(r.roiOnTotal) + ' return on cost)',
+      'Break-even price: ' + money(r.breakEvenPrice) + ' | Max product cost: ' + money(r.maxProductCost)
+    ].filter(function (line) { return line !== null; });
+    if (r.monthlyProfit !== null) lines.push(Math.round(r.orders) + ' units/month: ' + money(r.monthlyProfit) + ' profit');
+    return lines.join('\n');
+  }
+
+  /* -------------------------------------------------------- Break-even ROAS */
+
+  function readRoas() {
+    return {
+      price: val('roas-price'),
+      shipping: val('roas-shipping'),
+      cogs: val('roas-cogs'),
+      shippingCost: val('roas-shipcost'),
+      feePct: val('roas-feepct'),
+      fixedFee: val('roas-fixedfee'),
+      returnRate: val('roas-returns'),
+      returnShipping: val('roas-returnship'),
+      targetMargin: val('roas-target'),
+      actualRoas: val('roas-actual'),
+      orders: val('roas-orders')
+    };
+  }
+
+  function renderRoas() {
+    if (!has('roas-form')) return;
+    var input = readRoas();
+    var r = C.calcRoas(input);
+
+    setText('roas-breakeven', roas(r.breakEvenRoas));
+    setText('roas-target-roas', r.targetRoas === null ? '—' : roas(r.targetRoas));
+    setText('roas-breakeven-sub', r.marginPct === null
+      ? 'Enter a price to see the margin before ads'
+      : pct(r.marginPct) + ' margin before ads · ' + money(r.contribution) + ' contribution per order');
+
+    setText('roas-revenue', money(r.revenue));
+    setText('roas-fees', money(r.fees));
+    setText('roas-cogs-out', money(r.cogs));
+    setText('roas-shipcost-out', money(r.shippingCost));
+    setText('roas-returns-out', money(r.returnsCost));
+    setText('roas-contribution', money(r.contribution));
+    setText('roas-adspend', money(r.adSpendPerOrder));
+    setText('roas-profit', money(r.profitPerOrder));
+    toggleClass($('roas-profit'), 'is-negative', r.profitPerOrder !== null && r.profitPerOrder < 0);
+
+    setText('roas-kpi-margin', r.marginPct === null ? '—' : pct(r.marginPct));
+    setText('roas-kpi-afterads', r.profitMargin === null ? '—' : pct(r.profitMargin));
+    setText('roas-kpi-maxcpa', money(r.maxCpa));
+    setText('roas-kpi-adspend', r.monthlyAdSpend === null ? '—' : money(r.monthlyAdSpend));
+
+    barSegments('roas-bar', {
+      fees: r.fees,
+      cost: r.cogs + r.shippingCost + r.returnsCost,
+      ads: r.adSpendPerOrder === null ? 0 : Math.max(0, r.adSpendPerOrder),
+      profit: Math.max(0, r.profitPerOrder === null ? 0 : r.profitPerOrder)
+    });
+
+    var projection = $('roas-projection');
+    if (projection) {
+      if (r.monthlyProfit !== null) {
+        projection.hidden = false;
+        projection.innerHTML = 'At <b>' + Math.round(r.orders) + '</b> orders a month and a ROAS of <b>' +
+          r.actualRoas.toFixed(2) + '×</b>: <b>' + money(r.monthlyProfit) + '</b> profit on <b>' +
+          money(r.monthlyRevenue) + '</b> of kept revenue, with <b>' + money(r.monthlyAdSpend) + '</b> spent on ads.';
+      } else {
+        projection.hidden = true;
+      }
+    }
+
+    var warn = $('roas-warn');
+    if (warn) {
+      warn.hidden = r.warnings.length === 0;
+      warn.textContent = r.warnings.join(' ');
+    }
+
+    var notes = [];
+    if (r.breakEvenRoas !== null) {
+      notes.push('Every ROAS point above ' + r.breakEvenRoas.toFixed(2) + '× adds profit; below it the ads lose money.');
+    }
+    if (r.targetRoas !== null) {
+      notes.push('To keep ' + pct(r.targetMargin, 0) + ' of revenue as profit, aim for ' + r.targetRoas.toFixed(2) + '×.');
+    } else if (r.marginPct !== null && r.targetMargin > 0) {
+      notes.push('A ' + pct(r.targetMargin, 0) + ' target margin is not reachable at this price — the margin before ads is too thin.');
+    }
+    setText('roas-note', notes.join(' '));
+  }
+
+  ['roas-price', 'roas-shipping', 'roas-cogs', 'roas-shipcost', 'roas-feepct', 'roas-fixedfee',
+    'roas-returns', 'roas-returnship', 'roas-target', 'roas-actual', 'roas-orders'].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener('input', renderRoas);
+  });
+
+  function roasSummary() {
+    var input = readRoas();
+    var r = C.calcRoas(input);
+    var lines = [
+      'Break-even ROAS — Seller Margin Hub',
+      'Price ' + money(input.price) + ' + shipping ' + money(input.shipping) + ' = ' + money(r.grossRevenue) +
+        ' gross · returns ' + pct(r.returnRate, 1) + ' · kept revenue ' + money(r.revenue),
+      'Fees (' + input.feePct + '% + ' + money(input.fixedFee) + '): ' + money(r.fees),
+      'Product cost: ' + money(r.cogs) + ' | Shipping cost: ' + money(r.shippingCost) +
+        ' | Return cost: ' + money(r.returnsCost),
+      'Contribution before ads: ' + money(r.contribution) + ' (' + pct(r.marginPct) + ' of kept revenue)',
+      'Break-even ROAS: ' + roas(r.breakEvenRoas),
+      'ROAS for ' + pct(r.targetMargin, 0) + ' profit: ' + roas(r.targetRoas),
+      'Maximum CPA: ' + money(r.maxCpa),
+      'At ROAS ' + (r.actualRoas === null ? '—' : r.actualRoas.toFixed(2) + '×') + ': ad spend ' +
+        money(r.adSpendPerOrder) + ', profit ' + money(r.profitPerOrder) + ' per order'
+    ];
+    if (r.monthlyProfit !== null) {
+      lines.push(Math.round(r.orders) + ' orders/month: ' + money(r.monthlyProfit) + ' profit, ' +
+        money(r.monthlyAdSpend) + ' ad spend');
+    }
+    return lines.join('\n');
+  }
+
   /* ---------------------------------------------------------------- POD */
 
   function readPod() {
@@ -744,6 +1064,9 @@
     kdp: kdpSummary,
     shopify: shopifySummary,
     tiktok: tiktokSummary,
+    ebay: ebaySummary,
+    fba: fbaSummary,
+    roas: roasSummary,
     pod: podSummary
   };
 
@@ -808,6 +1131,9 @@
     renderKdp();
     renderShopify();
     renderTiktok();
+    renderEbay();
+    renderFba();
+    renderRoas();
     renderPod();
   }
 
