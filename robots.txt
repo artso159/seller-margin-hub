@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://artso159.github.io/seller-margin-hub/sitemap.xml
