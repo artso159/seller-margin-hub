@@ -1,9 +1,11 @@
 /*!
  * Seller Margin Hub — calculation engine
  * Pure functions, no DOM. Verified against official fee schedules:
- *   Etsy: help.etsy.com (Fees & Taxes, Payment Processing Fees, Offsite Ads)
- *   KDP:  kdp.amazon.com/en_US/help/topic/G201834340 (printing cost)
- *         kdp.amazon.com/en_US/help/topic/G201834330 (paperback royalty)
+ *   Etsy:       help.etsy.com (Fees & Taxes, Payment Processing Fees, Offsite Ads)
+ *   KDP:        kdp.amazon.com/en_US/help/topic/G201834340 (printing cost)
+ *               kdp.amazon.com/en_US/help/topic/G201834330 (paperback royalty)
+ *   Shopify:    shopify.com/pricing (plan prices, online card rates, third-party fees)
+ *   TikTok Shop: seller-us.tiktok.com Seller University — Referral Fees by Category
  * Last verified: 2026-12-10
  */
 (function (root, factory) {
@@ -308,6 +310,281 @@
     };
   }
 
+  /* -------------------------------------------------------------- Shopify */
+  /* Source: shopify.com/pricing (US, read 2026-12-10).
+   * Online standard card rate, premium card rate, the 30¢ per-transaction
+   * fixed fee, and the third-party payment provider fee charged when a store
+   * does not use Shopify Payments. Plan prices are the monthly and yearly
+   * rates shown for the US.                                              */
+  var SHOPIFY = {
+    INTERNATIONAL_CARD_SURCHARGE: 0.01,
+    PLANS: {
+      basic: {
+        label: 'Basic',
+        monthly: 39,
+        yearly: 29,
+        card: 0.029,
+        premiumCard: 0.035,
+        fixed: 0.3,
+        thirdParty: 0.02
+      },
+      grow: {
+        label: 'Grow',
+        monthly: 105,
+        yearly: 89,
+        card: 0.027,
+        premiumCard: 0.033,
+        fixed: 0.3,
+        thirdParty: 0.01
+      },
+      advanced: {
+        label: 'Advanced',
+        monthly: 399,
+        yearly: 359,
+        card: 0.025,
+        premiumCard: 0.031,
+        fixed: 0.3,
+        thirdParty: 0.006
+      }
+    }
+  };
+
+  /* Card rate for a payment option:
+   *   shopify-standard / shopify-premium / shopify-international / third-party */
+  function shopifyCardRate(planKey, method) {
+    var plan = SHOPIFY.PLANS[planKey] || SHOPIFY.PLANS.basic;
+    if (method === 'third-party') return 0;
+    if (method === 'shopify-premium') return plan.premiumCard;
+    if (method === 'shopify-international') {
+      return plan.card + SHOPIFY.INTERNATIONAL_CARD_SURCHARGE;
+    }
+    return plan.card;
+  }
+
+  function shopifyFees(o) {
+    var plan = SHOPIFY.PLANS[o.plan] || SHOPIFY.PLANS.basic;
+    var orderTotal = o.price + o.shipping;
+    var cardRate = shopifyCardRate(o.plan, o.method);
+    var usesShopifyPayments = o.method !== 'third-party';
+
+    /* Shopify Payments: percentage + 30¢ per order. */
+    var processing = usesShopifyPayments ? orderTotal * cardRate + plan.fixed : 0;
+
+    /* Third-party gateway: Shopify's per-plan third-party fee on the order,
+     * plus whatever the outside gateway charges (user-supplied). */
+    var thirdPartyFee = usesShopifyPayments ? 0 : orderTotal * plan.thirdParty;
+    var gatewayFee = usesShopifyPayments ? 0 : orderTotal * o.gatewayRate + o.gatewayFixed;
+
+    return {
+      orderTotal: orderTotal,
+      cardRate: cardRate,
+      usesShopifyPayments: usesShopifyPayments,
+      processing: processing,
+      thirdPartyFee: thirdPartyFee,
+      gatewayFee: gatewayFee,
+      totalFees: processing + thirdPartyFee + gatewayFee,
+      thirdPartyRate: plan.thirdParty,
+      plan: plan
+    };
+  }
+
+  function calcShopify(input) {
+    var planKey = SHOPIFY.PLANS[input.plan] ? input.plan : 'basic';
+    var method = input.method || 'shopify-standard';
+    var o = {
+      plan: planKey,
+      method: method,
+      price: clamp0(num(input.price)),
+      shipping: clamp0(num(input.shipping)),
+      cogs: clamp0(num(input.cogs)),
+      shippingCost: clamp0(num(input.shippingCost)),
+      gatewayRate: clamp0(num(input.gatewayRate)) / 100,
+      gatewayFixed: clamp0(num(input.gatewayFixed)),
+      orders: clamp0(num(input.orders)),
+      billing: input.billing === 'yearly' ? 'yearly' : 'monthly'
+    };
+    var f = shopifyFees(o);
+    var net = f.orderTotal - f.totalFees - o.cogs - o.shippingCost;
+    var marginPct = o.price > 0 ? net / o.price : null;
+    var effectiveFeePct = f.orderTotal > 0 ? f.totalFees / f.orderTotal : null;
+
+    /* Subscription cost per order and monthly profit at the given volume. */
+    var subscription = f.plan[o.billing];
+    var subscriptionPerOrder = o.orders > 0 ? subscription / o.orders : null;
+    var monthlyNet = o.orders > 0 ? net * o.orders - subscription : null;
+
+    /* Break-even item price: fees, COGS and postage exactly covered. */
+    var breakEven = null;
+    var priceAtZero = bisect(function (p) {
+      return shopifyNetAt(p, o);
+    }, 0, 100000);
+    if (isFinite(priceAtZero) && priceAtZero > 0) {
+      breakEven = Math.max(0, round2(priceAtZero));
+      var guard = 0;
+      while (shopifyNetAt(breakEven, o) < 0 && guard < 10) {
+        breakEven = round2(breakEven + 0.01);
+        guard++;
+      }
+    } else if (priceAtZero <= 0) {
+      breakEven = 0;
+    }
+
+    /* What every plan would net on this same order — the upgrade maths. */
+    var comparison = Object.keys(SHOPIFY.PLANS).map(function (key) {
+      var p = SHOPIFY.PLANS[key];
+      var pf = shopifyFees({
+        plan: key,
+        method: method,
+        price: o.price,
+        shipping: o.shipping,
+        gatewayRate: o.gatewayRate,
+        gatewayFixed: o.gatewayFixed
+      });
+      var planNet = pf.orderTotal - pf.totalFees - o.cogs - o.shippingCost;
+      var subCost = p[o.billing];
+      return {
+        key: key,
+        label: p.label,
+        cardRate: pf.cardRate,
+        totalFees: pf.totalFees,
+        net: planNet,
+        subscription: subCost,
+        subscriptionPerOrder: o.orders > 0 ? subCost / o.orders : null,
+        monthlyNet: o.orders > 0 ? planNet * o.orders - subCost : null
+      };
+    });
+
+    return {
+      plan: planKey,
+      planLabel: f.plan.label,
+      method: method,
+      billing: o.billing,
+      orderTotal: f.orderTotal,
+      cardRate: f.cardRate,
+      processing: f.processing,
+      thirdPartyFee: f.thirdPartyFee,
+      thirdPartyRate: f.thirdPartyRate,
+      gatewayFee: f.gatewayFee,
+      totalFees: f.totalFees,
+      cogs: o.cogs,
+      shippingCost: o.shippingCost,
+      net: net,
+      marginPct: marginPct,
+      effectiveFeePct: effectiveFeePct,
+      breakEvenPrice: breakEven,
+      subscription: subscription,
+      subscriptionPerOrder: subscriptionPerOrder,
+      monthlyNet: monthlyNet,
+      orders: o.orders,
+      comparison: comparison
+    };
+  }
+
+  function shopifyNetAt(price, o) {
+    var f = shopifyFees({
+      plan: o.plan,
+      method: o.method,
+      price: price,
+      shipping: o.shipping,
+      gatewayRate: o.gatewayRate,
+      gatewayFixed: o.gatewayFixed
+    });
+    return f.orderTotal - f.totalFees - o.cogs - o.shippingCost;
+  }
+
+  /* ---------------------------------------------------------- TikTok Shop */
+  /* Source: seller-us.tiktok.com/university — Referral Fees by Category
+   * (page updated 2026-12-01): 6% for most categories, 5% for fine-jewelry
+   * sub-categories and all Pre-Owned. Fee base = customer payment + platform
+   * discount − tax, and it includes shipping the customer pays.
+   * Affiliate commission is set by the seller (1%–80%) and is paid to the
+   * creator on the item revenue, without shipping or tax.                  */
+  var TIKTOK = {
+    STANDARD_RATE: 0.06,
+    REDUCED_RATE: 0.05,
+    AFFILIATE_MIN: 0.01,
+    AFFILIATE_MAX: 0.8,
+    HIGH_VALUE_THRESHOLD: 10000,
+    HIGH_VALUE_RATE: 0.029
+  };
+
+  function calcTiktok(input) {
+    var o = {
+      price: clamp0(num(input.price)),
+      shipping: clamp0(num(input.shipping)),
+      referralRate: clamp0(num(input.referralRate)),
+      affiliateRate: clamp0(num(input.affiliateRate)) / 100,
+      cogs: clamp0(num(input.cogs)),
+      shippingCost: clamp0(num(input.shippingCost)),
+      adSpend: clamp0(num(input.adSpend)),
+      orders: clamp0(num(input.orders))
+    };
+    var base = o.price + o.shipping;
+    var referral = base * o.referralRate;
+    var affiliate = o.price * o.affiliateRate;
+    var net = base - referral - affiliate - o.cogs - o.shippingCost - o.adSpend;
+    var marginPct = o.price > 0 ? net / o.price : null;
+    var effectiveFeePct = base > 0 ? (referral + affiliate) / base : null;
+
+    /* Break-even price: what the item must sell for to keep $0 after the
+     * referral fee, creator commission, product cost, postage and ads. */
+    var breakEvenPrice = null;
+    var fixedPart = o.cogs + o.shippingCost + o.adSpend - o.shipping * (1 - o.referralRate);
+    var variablePart = 1 - o.referralRate - o.affiliateRate;
+    if (variablePart > 0.0001) {
+      breakEvenPrice = Math.max(0, ceilCent(fixedPart / variablePart));
+      var guard = 0;
+      while (tiktokNetAt(breakEvenPrice, o) < 0 && guard < 10) {
+        breakEvenPrice = round2(breakEvenPrice + 0.01);
+        guard++;
+      }
+    }
+
+    /* Highest creator commission that still leaves a profit at this price. */
+    var headroom = base - referral - o.cogs - o.shippingCost - o.adSpend;
+    var breakEvenAffiliate = o.price > 0 ? headroom / o.price : null;
+
+    var warnings = [];
+    if (o.affiliateRate > 0 && o.affiliateRate < TIKTOK.AFFILIATE_MIN) {
+      warnings.push('TikTok Shop affiliate commission must be at least 1%.');
+    }
+    if (o.affiliateRate > TIKTOK.AFFILIATE_MAX) {
+      warnings.push('TikTok Shop caps affiliate commission at 80%.');
+    }
+    if (net < 0) warnings.push('This order loses money — the fees and costs are above what the buyer pays.');
+    if (base > TIKTOK.HIGH_VALUE_THRESHOLD && o.referralRate >= TIKTOK.STANDARD_RATE) {
+      warnings.push(
+        'Orders above $10,000 can qualify for the 2.9% high-value rate on the portion above the threshold — check the current policy.'
+      );
+    }
+
+    return {
+      feeBase: base,
+      referralRate: o.referralRate,
+      referralFee: referral,
+      affiliateRate: o.affiliateRate,
+      affiliateFee: affiliate,
+      cogs: o.cogs,
+      shippingCost: o.shippingCost,
+      shippingCharged: o.shipping,
+      adSpend: o.adSpend,
+      net: net,
+      marginPct: marginPct,
+      effectiveFeePct: effectiveFeePct,
+      breakEvenPrice: breakEvenPrice,
+      breakEvenAffiliate: breakEvenAffiliate,
+      orders: o.orders,
+      monthlyRevenue: base * o.orders,
+      monthlyNet: net * o.orders,
+      warnings: warnings
+    };
+  }
+
+  function tiktokNetAt(price, o) {
+    var base = price + o.shipping;
+    return base - base * o.referralRate - price * o.affiliateRate - o.cogs - o.shippingCost - o.adSpend;
+  }
+
   /* ------------------------------------------------------------------ POD */
   function calcPod(input) {
     var price = clamp0(num(input.price));
@@ -360,12 +637,19 @@
     ETSY: ETSY,
     KDP: KDP,
     KDP_INK: KDP_INK,
+    SHOPIFY: SHOPIFY,
+    TIKTOK: TIKTOK,
     calcEtsy: calcEtsy,
     etsyNetAt: etsyNetAt,
     calcKdp: calcKdp,
     kdpPrintingCost: kdpPrintingCost,
     kdpRoyaltyRate: kdpRoyaltyRate,
     kdpMinListPrice: kdpMinListPrice,
+    calcShopify: calcShopify,
+    shopifyCardRate: shopifyCardRate,
+    shopifyNetAt: shopifyNetAt,
+    calcTiktok: calcTiktok,
+    tiktokNetAt: tiktokNetAt,
     calcPod: calcPod
   };
 });

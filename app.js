@@ -1,11 +1,17 @@
 /*!
  * Seller Margin Hub — UI wiring
+ *
+ * One script serves the hub and every dedicated calculator page. Each
+ * calculator renders only when its form is present on the page, so the same
+ * file powers index.html and the four tool pages.
  */
 (function () {
   'use strict';
 
   var C = window.SMCalc;
+  if (!C) return;
   var $ = function (id) { return document.getElementById(id); };
+  var has = function (id) { return !!document.getElementById(id); };
 
   var usd = new Intl.NumberFormat('en-US', {
     style: 'currency',
@@ -118,6 +124,7 @@
   document.querySelectorAll('a[href="#etsy"], a[href="#kdp"], a[href="#pod"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var t = a.getAttribute('href').replace('#', '');
+      if (!$('tab-' + t)) return;
       e.preventDefault();
       activateTab(t, { scroll: true });
       if (history.replaceState) history.replaceState(null, '', '#' + t);
@@ -142,6 +149,7 @@
   }
 
   function renderEtsy() {
+    if (!has('etsy-form')) return;
     var input = readEtsy();
     var r = C.calcEtsy(input);
 
@@ -271,6 +279,7 @@
   }
 
   function renderKdp() {
+    if (!has('kdp-form')) return;
     var input = readKdp();
     var r = C.calcKdp(input);
 
@@ -290,10 +299,10 @@
       setText('kdp-kpi-min', '—');
       setText('kdp-kpi-acos', '—');
       setText('kdp-kpi-roas', '—');
-      var warn = $('kdp-warn');
-      if (warn) {
-        warn.hidden = false;
-        warn.textContent = r.reason || 'These print options are not available.';
+      var warnEl = $('kdp-warn');
+      if (warnEl) {
+        warnEl.hidden = false;
+        warnEl.textContent = r.reason || 'These print options are not available.';
       }
       setText('kdp-note', '');
       updateKdpHints();
@@ -375,6 +384,269 @@
     return lines.join('\n');
   }
 
+  /* ------------------------------------------------------------ Shopify */
+
+  var SHOPIFY_METHODS = {
+    'shopify-standard': 'Shopify Payments · standard card',
+    'shopify-premium': 'Shopify Payments · premium card',
+    'shopify-international': 'Shopify Payments · international card',
+    'third-party': 'Third-party gateway (Stripe, PayPal…)'
+  };
+
+  function readShopify() {
+    return {
+      plan: $('shopify-plan').value,
+      method: $('shopify-method').value,
+      billing: $('shopify-billing').value,
+      price: val('shopify-price'),
+      shipping: val('shopify-shipping'),
+      cogs: val('shopify-cogs'),
+      shippingCost: val('shopify-shipcost'),
+      gatewayRate: val('shopify-gateway-rate'),
+      gatewayFixed: val('shopify-gateway-fixed'),
+      orders: val('shopify-orders')
+    };
+  }
+
+  function renderShopify() {
+    if (!has('shopify-form')) return;
+    var input = readShopify();
+    var r = C.calcShopify(input);
+
+    var gatewayBlock = document.querySelector('[data-gateway]');
+    if (gatewayBlock) gatewayBlock.hidden = input.method !== 'third-party';
+
+    setText('shopify-net', money(r.net));
+    toggleClass($('shopify-net'), 'is-negative', r.net < 0);
+    setText('shopify-margin', r.marginPct === null
+      ? 'Enter an item price'
+      : pct(r.marginPct) + ' margin on item price · ' + money(r.net) + ' per order');
+
+    setText('shopify-total', money(r.orderTotal));
+    setText('shopify-rate-label', pct(r.cardRate, 2) + ' + 30¢');
+    setText('shopify-processing', money(r.processing));
+    setText('shopify-tpfee', money(r.thirdPartyFee));
+    setText('shopify-gateway', money(r.gatewayFee));
+    setText('shopify-total-fees', money(r.totalFees));
+    setText('shopify-cogs-out', money(r.cogs));
+    setText('shopify-shipcost-out', money(r.shippingCost));
+    setText('shopify-net-2', money(r.net));
+
+    /* Only show the fee lines that apply to the chosen payment provider. */
+    var isThirdParty = input.method === 'third-party';
+    [['shopify-processing-row', !isThirdParty],
+     ['shopify-tpfee-row', isThirdParty],
+     ['shopify-gateway-row', isThirdParty]].forEach(function (pair) {
+      var el = $(pair[0]);
+      if (el) el.hidden = !pair[1];
+    });
+
+    setText('shopify-kpi-margin', r.marginPct === null ? '—' : pct(r.marginPct));
+    setText('shopify-kpi-fee', r.effectiveFeePct === null ? '—' : pct(r.effectiveFeePct));
+    setText('shopify-kpi-breakeven', r.breakEvenPrice === null ? '—' : money(r.breakEvenPrice));
+
+    barSegments('shopify-bar', {
+      fees: r.totalFees,
+      cost: r.cogs + r.shippingCost,
+      profit: Math.max(0, r.net)
+    });
+
+    var sub = $('shopify-sub-line');
+    if (sub) {
+      if (r.orders > 0) {
+        sub.hidden = false;
+        sub.innerHTML = 'The ' + r.planLabel + ' plan costs <b>' + money(r.subscription) + '</b> a month · ' +
+          '<b>' + money(r.subscriptionPerOrder) + '</b> per order at ' + Math.round(r.orders) + ' orders · ' +
+          'monthly profit <b>' + money(r.monthlyNet) + '</b>.';
+      } else {
+        sub.hidden = true;
+      }
+    }
+
+    var note = [];
+    if (input.method === 'third-party') {
+      note.push('Third-party gateway: Shopify charges ' + pct(r.thirdPartyRate, 1) +
+        ' on the order and your gateway charges its own rate on top.');
+    } else {
+      note.push('Shopify Payments at ' + pct(r.cardRate, 2) + ' + 30¢ for the ' + r.planLabel + ' plan.');
+    }
+    if (r.net < 0) note.push('This order loses money at these numbers.');
+    setText('shopify-note', note.join(' '));
+
+    renderShopifyComparison(r);
+  }
+
+  function renderShopifyComparison(r) {
+    var body = $('shopify-compare-body');
+    if (!body) return;
+    var best = null;
+    r.comparison.forEach(function (row) {
+      if (best === null || (row.monthlyNet !== null && best.monthlyNet !== null && row.monthlyNet > best.monthlyNet)) {
+        best = row;
+      }
+    });
+    body.innerHTML = r.comparison.map(function (row) {
+      var isCurrent = row.key === r.plan;
+      var isBest = best && row.key === best.key && r.orders > 0;
+      return '<tr' + (isCurrent ? ' class="is-current"' : '') + '>' +
+        '<th scope="row">' + row.label +
+        (isCurrent ? ' <span class="pill">your plan</span>' : '') +
+        (isBest && !isCurrent ? ' <span class="pill pill-best">best here</span>' : '') +
+        '</th>' +
+        '<td>' + pct(row.cardRate, 2) + ' + 30¢</td>' +
+        '<td>' + money(row.totalFees) + '</td>' +
+        '<td>' + money(row.net) + '</td>' +
+        '<td>' + (row.subscriptionPerOrder === null ? '—' : money(row.subscriptionPerOrder)) + '</td>' +
+        '<td>' + (row.monthlyNet === null ? '—' : money(row.monthlyNet)) + '</td>' +
+        '</tr>';
+    }).join('');
+  }
+
+  ['shopify-price', 'shopify-shipping', 'shopify-cogs', 'shopify-shipcost',
+    'shopify-gateway-rate', 'shopify-gateway-fixed', 'shopify-orders'].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener('input', renderShopify);
+  });
+  ['shopify-plan', 'shopify-method', 'shopify-billing'].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener('change', renderShopify);
+  });
+
+  function shopifySummary() {
+    var input = readShopify();
+    var r = C.calcShopify(input);
+    var lines = [
+      'Shopify order profit — Seller Margin Hub',
+      r.planLabel + ' plan · ' + SHOPIFY_METHODS[input.method],
+      'Buyer pays: ' + money(r.orderTotal) + ' | Product cost: ' + money(r.cogs) + ' | Shipping cost: ' + money(r.shippingCost)
+    ];
+    if (input.method === 'third-party') {
+      lines.push('Shopify third-party fee (' + pct(r.thirdPartyRate, 1) + '): ' + money(r.thirdPartyFee));
+      lines.push('Gateway fee: ' + money(r.gatewayFee));
+    } else {
+      lines.push('Card processing (' + pct(r.cardRate, 2) + ' + 30¢): ' + money(r.processing));
+    }
+    lines.push('Total fees: ' + money(r.totalFees));
+    lines.push('Net profit: ' + money(r.net) + ' (' + pct(r.marginPct) + ' margin on item price)');
+    lines.push('Break-even price: ' + money(r.breakEvenPrice));
+    if (r.orders > 0) {
+      lines.push('Subscription: ' + money(r.subscription) + '/mo = ' + money(r.subscriptionPerOrder) + ' per order at ' + Math.round(r.orders) + ' orders');
+      lines.push('Monthly profit after subscription: ' + money(r.monthlyNet));
+    }
+    return lines.join('\n');
+  }
+
+  /* --------------------------------------------------------- TikTok Shop */
+
+  function tiktokReferralRate() {
+    var sel = $('tiktok-referral');
+    if (!sel) return 0.06;
+    if (sel.value === 'custom') return val('tiktok-custom-referral') / 100;
+    return parseFloat(sel.value) || 0;
+  }
+
+  function readTiktok() {
+    return {
+      price: val('tiktok-price'),
+      shipping: val('tiktok-shipping'),
+      referralRate: tiktokReferralRate(),
+      affiliateRate: val('tiktok-affiliate'),
+      cogs: val('tiktok-cogs'),
+      shippingCost: val('tiktok-shipcost'),
+      adSpend: val('tiktok-adspend'),
+      orders: val('tiktok-orders')
+    };
+  }
+
+  function renderTiktok() {
+    if (!has('tiktok-form')) return;
+    var customBlock = document.querySelector('[data-tiktok-custom]');
+    if (customBlock) customBlock.hidden = $('tiktok-referral').value !== 'custom';
+
+    var input = readTiktok();
+    var r = C.calcTiktok(input);
+
+    setText('tiktok-net', money(r.net));
+    toggleClass($('tiktok-net'), 'is-negative', r.net < 0);
+    setText('tiktok-margin', r.marginPct === null
+      ? 'Enter an item price'
+      : pct(r.marginPct) + ' margin on item price · ' + money(r.net) + ' per order');
+
+    setText('tiktok-base', money(r.feeBase));
+    setText('tiktok-referral-label', pct(r.referralRate, 1));
+    setText('tiktok-referral-fee', money(r.referralFee));
+    setText('tiktok-affiliate-label', pct(r.affiliateRate, 1));
+    setText('tiktok-affiliate-fee', money(r.affiliateFee));
+    setText('tiktok-total-fees', money(r.referralFee + r.affiliateFee));
+    setText('tiktok-cogs-out', money(r.cogs));
+    setText('tiktok-shipcost-out', money(r.shippingCost));
+    setText('tiktok-ads-out', money(r.adSpend));
+    setText('tiktok-net-2', money(r.net));
+
+    setText('tiktok-kpi-margin', r.marginPct === null ? '—' : pct(r.marginPct));
+    setText('tiktok-kpi-fee', r.effectiveFeePct === null ? '—' : pct(r.effectiveFeePct));
+    setText('tiktok-kpi-breakeven', r.breakEvenPrice === null ? '—' : money(r.breakEvenPrice));
+    setText('tiktok-kpi-affiliate', r.breakEvenAffiliate === null ? '—' : pct(r.breakEvenAffiliate));
+
+    barSegments('tiktok-bar', {
+      fees: r.referralFee + r.affiliateFee,
+      cost: r.cogs + r.shippingCost,
+      ads: r.adSpend,
+      profit: Math.max(0, r.net)
+    });
+
+    var projection = $('tiktok-projection');
+    if (projection) {
+      if (r.orders > 0) {
+        projection.hidden = false;
+        projection.innerHTML = 'At <b>' + Math.round(r.orders) + '</b> orders a month: ' +
+          '<b>' + money(r.monthlyNet) + '</b> profit on <b>' + money(r.monthlyRevenue) + '</b> in sales.';
+      } else {
+        projection.hidden = true;
+      }
+    }
+
+    var warn = $('tiktok-warn');
+    if (warn) {
+      warn.hidden = r.warnings.length === 0;
+      warn.textContent = r.warnings.join(' ');
+    }
+
+    var notes = [];
+    if (r.breakEvenAffiliate !== null && r.breakEvenAffiliate >= 0 && r.breakEvenAffiliate < 1) {
+      notes.push('You can pay up to ' + pct(r.breakEvenAffiliate) + ' affiliate commission at this price and still break even.');
+    }
+    if (r.affiliateRate === 0) notes.push('No creator commission — set 10–20% if an affiliate drives the sale.');
+    setText('tiktok-note', notes.join(' '));
+  }
+
+  ['tiktok-price', 'tiktok-shipping', 'tiktok-affiliate', 'tiktok-cogs', 'tiktok-shipcost',
+    'tiktok-adspend', 'tiktok-orders', 'tiktok-custom-referral'].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener('input', renderTiktok);
+  });
+  if ($('tiktok-referral')) $('tiktok-referral').addEventListener('change', renderTiktok);
+
+  function tiktokSummary() {
+    var input = readTiktok();
+    var r = C.calcTiktok(input);
+    var lines = [
+      'TikTok Shop order profit — Seller Margin Hub',
+      'Item price: ' + money(r.feeBase - r.shippingCharged) + ' | Shipping charged: ' + money(r.shippingCharged) +
+        ' | Fee base: ' + money(r.feeBase),
+      'Referral fee (' + pct(r.referralRate, 1) + '): ' + money(r.referralFee),
+      'Affiliate commission (' + pct(r.affiliateRate, 1) + '): ' + money(r.affiliateFee),
+      'Product cost: ' + money(r.cogs) + ' | Shipping cost: ' + money(r.shippingCost) + ' | Ads: ' + money(r.adSpend),
+      'Net profit: ' + money(r.net) + ' (' + pct(r.marginPct) + ' margin on item price)',
+      'Break-even price: ' + money(r.breakEvenPrice),
+      'Max affiliate commission at this price: ' + pct(r.breakEvenAffiliate)
+    ];
+    if (r.orders > 0) {
+      lines.push(Math.round(r.orders) + ' orders/month: ' + money(r.monthlyNet) + ' profit');
+    }
+    return lines.join('\n');
+  }
+
   /* ---------------------------------------------------------------- POD */
 
   function readPod() {
@@ -391,6 +663,7 @@
   }
 
   function renderPod() {
+    if (!has('pod-form')) return;
     var input = readPod();
     var r = C.calcPod(input);
 
@@ -466,7 +739,13 @@
 
   /* --------------------------------------------------------------- copy */
 
-  var BUILDERS = { etsy: etsySummary, kdp: kdpSummary, pod: podSummary };
+  var BUILDERS = {
+    etsy: etsySummary,
+    kdp: kdpSummary,
+    shopify: shopifySummary,
+    tiktok: tiktokSummary,
+    pod: podSummary
+  };
 
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -521,10 +800,14 @@
   function init() {
     var y = $('year');
     if (y) y.textContent = new Date().getFullYear();
-    var t = tabFromHash();
-    activateTab(t || 'etsy');
+    if (document.querySelector('.tabbar')) {
+      var t = tabFromHash();
+      activateTab(t || 'etsy');
+    }
     renderEtsy();
     renderKdp();
+    renderShopify();
+    renderTiktok();
     renderPod();
   }
 

@@ -1,15 +1,17 @@
 # Seller Margin Hub
 
 Free, fee-accurate profit calculators for online sellers — no sign-up, no build step, no
-backend. One static page with three tools:
+backend. Five static pages: a hub with three calculators and one dedicated page per platform.
 
-| Tool | What it answers |
+| Page | What it answers |
 | --- | --- |
-| **Etsy fee & profit** | What Etsy takes (listing, 6.5% transaction, 3% + $0.25 processing, Offsite Ads) and what you keep after COGS and real postage, plus the break-even price. |
-| **Amazon KDP paperback royalty** | Printing cost by trim/page count/ink, the 50% or 60% royalty band, royalty per sale, and profit after ACOS or CPC advertising. |
-| **POD margin & ROAS** | Contribution per order for Printify/Printful goods, net profit after ad spend, current ROAS, break-even ROAS and max ad spend per order. |
+| **`index.html`** (hub) | Etsy fees, KDP royalties and POD margin/ROAS in one place, with the fee-sources table and the seller FAQ. |
+| **`etsy-fee-calculator.html`** | What Etsy takes (listing, 6.5% transaction, 3% + $0.25 processing, Offsite Ads) and what you keep after COGS and postage, plus the break-even price. |
+| **`kdp-royalty-calculator.html`** | Printing cost by trim/page count/ink, the 50% or 60% royalty band, profit after ACOS or CPC ads, and the full US printing-cost table. |
+| **`shopify-fee-calculator.html`** | Card rates by plan, the 30¢ per-order fee, third-party gateway costs, subscription per order and a plan comparison. |
+| **`tiktok-shop-fee-calculator.html`** | The 6% / 5% referral fee, affiliate commission, fulfilment cost and the maximum commission your margin can carry. |
 
-Everything runs in the browser. Results update as you type, and each tool has a copy button
+Everything runs in the browser. Results update as you type, and each calculator has a copy button
 that puts a plain-text summary of the numbers on the clipboard.
 
 ---
@@ -18,24 +20,33 @@ that puts a plain-text summary of the numbers on the clipboard.
 
 ```
 seller-margin-hub/
-├── index.html            # the whole site: copy, all three calculators, FAQ, sources
-├── styles.css            # design system, layout, responsive rules
-├── calc.js               # calculation engine only (no DOM, UMD — works in Node too)
-├── app.js                # UI wiring: tabs, live rendering, copy, presets
+├── index.html                   # hub: three calculators, sources, FAQ, links to the tool pages
+├── etsy-fee-calculator.html     # dedicated Etsy page
+├── kdp-royalty-calculator.html  # dedicated KDP page + printing-cost table
+├── shopify-fee-calculator.html  # dedicated Shopify page + plan comparison
+├── tiktok-shop-fee-calculator.html
+├── styles.css                   # design system, layout, responsive rules
+├── calc.js                      # calculation engine only (no DOM, UMD — works in Node too)
+├── app.js                       # UI wiring: tabs, live rendering, copy, presets, plan compare
+├── sitemap.xml                  # all five URLs
 ├── assets/
 │   ├── favicon.svg
-│   ├── icon-512.png      # apple-touch-icon
-│   └── og-cover.png      # 1200×630 social preview
+│   ├── icon-512.png             # apple-touch-icon
+│   └── og-cover.png             # 1200×630 social preview
 ├── robots.txt
 ├── README.md
+├── tools/
+│   └── build_pages.py           # regenerates the four tool pages
 └── tests/
-    ├── test_calc.py      # 82 checks: fee math, UI, layout; writes screenshots
-    ├── make_og_image.py  # regenerates og-cover.png / icon-512.png
-    └── screenshots/      # generated desktop + mobile captures
+    ├── test_calc.py             # 220 checks: fee math, UI, layout, page metadata
+    ├── make_og_image.py         # regenerates og-cover.png / icon-512.png
+    └── screenshots/             # generated desktop + mobile captures
 ```
 
-Deploy **only** `index.html`, `styles.css`, `calc.js`, `app.js`, `assets/`, `robots.txt`
-(and `README.md` if you want it public). `tests/` is development tooling.
+Deploy **only** the HTML files, `styles.css`, `calc.js`, `app.js`, `sitemap.xml`, `assets/`,
+`robots.txt` (and `README.md` if you want it public). `tests/` and `tools/` are development
+tooling — `tools/build_pages.py` writes HTML that is already committed, so nothing needs to run
+in production.
 
 ---
 
@@ -44,9 +55,9 @@ Deploy **only** `index.html`, `styles.css`, `calc.js`, `app.js`, `assets/`, `rob
 ### GitHub Pages
 
 1. Create a repository (public, or private with Pages enabled on a paid plan).
-2. Upload `index.html`, `styles.css`, `calc.js`, `app.js`, `assets/`, `robots.txt` to the
-   repository root (`main` branch). Keep the folder structure — `assets/` must sit next to
-   `index.html`.
+2. Upload every `.html` page, `styles.css`, `calc.js`, `app.js`, `sitemap.xml`, `assets/`,
+   `robots.txt` to the repository root (`main` branch). Keep the folder structure — `assets/`
+   must sit next to `index.html`.
 3. **Settings → Pages → Build and deployment → Source: Deploy from a branch**, branch `main`,
    folder `/ (root)`. Save.
 4. The site appears at `https://<user>.github.io/<repo>/` within a minute or two.
@@ -182,12 +193,48 @@ Printing cost = fixed cost + (page count × per-page cost), per the US table:
 - Break-even ROAS = revenue ÷ contribution (the highest ad spend that still breaks even is the
   contribution itself, i.e. max CPA).
 
+### Shopify (US store, USD)
+
+| Plan | Monthly | Yearly | Standard card | Premium card | Third-party fee |
+| --- | --- | --- | --- | --- | --- |
+| Basic | $39 | $29 | 2.9% + 30¢ | 3.5% + 30¢ | 2% |
+| Grow | $105 | $89 | 2.7% + 30¢ | 3.3% + 30¢ | 1% |
+| Advanced | $399 | $359 | 2.5% + 30¢ | 3.1% + 30¢ | 0.6% |
+
+- Source: `shopify.com/pricing`, read 2026-12-10. International cards add 1% to the Shopify
+  Payments rate.
+- Shopify Payments: processing = card rate × (item + shipping) + 30¢.
+- Third-party gateway: Shopify charges its third-party fee on the order, and the gateway's own
+  rate + fixed fee is added on top (both editable, default 2.9% + $0.30).
+- Subscription per order = plan price ÷ orders per month (monthly or yearly billing); monthly
+  profit = net per order × orders − subscription.
+- The comparison table applies every plan's card rate and subscription to the same order.
+
+### TikTok Shop (US, USD)
+
+- Referral fee = rate × (customer payment + platform discount − tax), and the base includes
+  shipping the buyer pays. Rate is 6% for most categories, 5% for fine-jewelry sub-categories
+  and all Pre-Owned (Seller University page updated 2026-12-01).
+- Affiliate commission = seller-set rate (1%–80%) × item revenue, excluding shipping and tax.
+  No commission is charged when no creator drove the sale, so the field takes 0.
+- TikTok states the referral fee covers all TikTok Shop fees except shipping and tax, so no
+  separate payment processing fee is modelled.
+- Net = fee base − referral fee − creator commission − COGS − fulfilment − ad spend.
+- Max affiliate commission = (fee base − referral fee − COGS − fulfilment − ads) ÷ item price:
+  the commission rate at which the order reaches exactly $0.
+- Break-even price solves net = 0 for the item price with shipping charged, COGS, fulfilment and
+  ads held fixed, rounded up to the cent.
+- The temporary 2.9% high-value tier (through 2026-12-31) is not applied automatically; a
+  custom referral rate can be entered instead.
+
 ### What is intentionally out of scope
 
 - Kindle eBook royalties, KDP hardcover, Expanded Distribution (40%).
 - Non-US Etsy shops and non-USD currencies (fees by country differ — the help page is linked).
 - VAT/GST/sales tax, Etsy Ads, KDP currency conversion, returns/refunds, storage or studio
-  overheads, subscription fees.
+  overheads.
+- Shopify apps, themes, POS and Shopify Tax (0.35%); TikTok Shop UK/EU rates, FBT charges,
+  refund administration fees and free samples.
 
 ---
 
@@ -195,8 +242,10 @@ Printing cost = fixed cost + (page count × per-page cost), per the US table:
 
 `tests/test_calc.py` runs the shipped `calc.js` inside a real Chromium engine and checks it
 against hand-computed values from the tables above, then drives the UI (tabs, live updates,
-free-shipping toggle, presets, ACOS/CPC switch, copy button) and captures desktop and mobile
-screenshots.
+free-shipping toggle, presets, ACOS/CPC switch, Shopify plan switching, TikTok custom rate,
+copy button). It also sweeps all five pages for title/description/canonical/og:url, JSON-LD,
+H1 count, internal links, console errors and mobile horizontal scroll, and cross-checks the
+generated KDP printing-cost table against `calc.js`.
 
 ```bash
 pip install playwright
@@ -204,7 +253,7 @@ python -m playwright install chromium
 python3 seller-margin-hub/tests/test_calc.py
 ```
 
-Expected result: `82/82 checks passed`, plus fresh files in `tests/screenshots/`.
+Expected result: `220/220 checks passed`, plus fresh files in `tests/screenshots/`.
 
 On a minimal Linux container, Chromium may need a font config and shared libraries. The run
 used here:
@@ -225,10 +274,11 @@ Screenshots produced:
 | `desktop-06-full.png` | full page |
 | `mobile-01-home.png` … `mobile-07-full.png` | 390×844 phone views incl. results and sources |
 
-## Regenerating assets
+## Regenerating assets and pages
 
 ```bash
-python3 seller-margin-hub/tests/make_og_image.py   # og-cover.png + icon-512.png
+python3 tools/build_pages.py                        # the four tool pages (run from the repo root)
+python3 seller-margin-hub/tests/make_og_image.py    # og-cover.png + icon-512.png
 ```
 
 ## Browser support

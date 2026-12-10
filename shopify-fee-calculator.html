@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shopify Fee Calculator 2026 — Card Fees, Plans and Net Profit per Order | Seller Margin Hub</title>
+<meta name="description" content="Work out what Shopify actually costs per order: 2.9%, 2.7% or 2.5% + 30¢ card rates by plan, the third-party gateway fee, your subscription spread across orders, and the net profit left after product and shipping cost." />
+<meta name="keywords" content="shopify fee calculator, shopify transaction fee, shopify payments fees, shopify pricing plans, shopify third party payment fee, shopify profit calculator" />
+<meta name="author" content="Seller Margin Hub" />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#0b1220" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Seller Margin Hub" />
+<meta property="og:title" content="Shopify Fee Calculator — card fees and profit per order" />
+<meta property="og:description" content="2.9% / 2.7% / 2.5% + 30¢ card rates by plan, third-party gateway costs and profit per order." />
+<meta property="og:url" content="https://artso159.github.io/seller-margin-hub/shopify-fee-calculator.html" />
+<meta property="og:image" content="https://artso159.github.io/seller-margin-hub/assets/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Shopify Fee Calculator — card fees and profit per order" />
+<meta name="twitter:description" content="2.9% / 2.7% / 2.5% + 30¢ card rates by plan, third-party gateway costs and profit per order." />
+<meta name="twitter:image" content="https://artso159.github.io/seller-margin-hub/assets/og-cover.png" />
+
+<link rel="canonical" href="https://artso159.github.io/seller-margin-hub/shopify-fee-calculator.html" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/icon-512.png" />
+<link rel="stylesheet" href="styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Shopify Fee Calculator — Seller Margin Hub",
+      "url": "https://artso159.github.io/seller-margin-hub/shopify-fee-calculator.html",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "description": "Shopify fee and profit calculator: card rates by plan, the 30¢ per-order fee, third-party gateway costs, subscription per order and net profit.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Seller Margin Hub", "item": "https://artso159.github.io/seller-margin-hub/" },
+        { "@type": "ListItem", "position": 2, "name": "Shopify fee calculator", "item": "https://artso159.github.io/seller-margin-hub/shopify-fee-calculator.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does Shopify charge per sale?",
+          "acceptedAnswer": { "@type": "Answer", "text": "On the Basic plan, Shopify Payments charges 2.9% + 30¢ per online card order; Grow is 2.7% + 30¢ and Advanced is 2.5% + 30¢. If you use a third-party payment provider instead of Shopify Payments, Shopify adds a third-party transaction fee of 2%, 1% or 0.6% depending on the plan. There is no commission on sales the way Etsy or Amazon charges one." }
+        },
+        {
+          "@type": "Question",
+          "name": "Shopify Payments or a third-party gateway — which is cheaper?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Almost always Shopify Payments. On Basic, a $50 order costs 2.9% + 30¢ = $1.75 with Shopify Payments. Through Stripe or PayPal you pay the gateway its own rate (often ~2.9% + 30¢) plus Shopify's 2% third-party fee, which makes the total closer to 4.9% + 60¢ — about $2.75 on the same order. Switch the payment option in the calculator to see both." }
+        },
+        {
+          "@type": "Question",
+          "name": "When does upgrading from Basic to Grow pay off?",
+          "acceptedAnswer": { "@type": "Answer", "text": "When the card-rate saving beats the subscription increase. Basic to Grow adds $66 a month on monthly billing but cuts the card rate by 0.2 percentage points: at 2.9% vs 2.7%, you need $33,000 of monthly online card sales for the fee saving to cover the difference. The comparison table under the calculator does this arithmetic with your own numbers." }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there per-transaction limits or extra fees I should model?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Card rates apply to the order total including shipping and tax. International cards add 1% on Shopify Payments, premium cards are charged a higher rate (3.5% on Basic), and currency conversion has its own cost if you sell in several currencies. Shopify Tax costs 0.35% of taxed sales after the introductory period. None of those are in the subscription price." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Shopify take a cut of my sales like a marketplace?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Shopify is software you rent: you pay the subscription plus payment processing. That is why a 20% margin product is viable on Shopify and marginal on Etsy — but you have to bring the traffic yourself, which is what ad spend in the POD calculator is for." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I work out profit per order?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Buyer pays (item + shipping) − card fees − third-party fees − product cost − postage = profit. This calculator does exactly that and also spreads the monthly subscription across your order volume, because a $39 plan and a $399 plan change the effective cost of every order." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the premium card rate higher?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Premium consumer cards (and some business cards) cost more to process. Shopify charges 3.5% + 30¢ on Basic, 3.3% on Grow and 3.1% on Advanced for them. A store whose customers pay with rewards cards can see its blended rate above the advertised one, so model a share of orders at the premium rate if that describes your audience." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do in-person and POS sales cost the same?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. In-person card rates are much lower (2.6% + 10¢ on Basic) because the card is present. POS Pro adds $89 a month per location. This calculator models online orders only." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the Shopify subscription deductible, and how do I treat it in unit economics?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It is an ordinary business expense in most jurisdictions (not tax advice). For pricing, the useful view is the subscription per order: $39 a month over 150 orders is $0.26 an order, while over 15 orders it is $2.60 — which is where a beginner store quietly loses its margin." }
+        },
+        {
+          "@type": "Question",
+          "name": "What about apps, themes and Shopify Fees for marketplaces?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Apps are billed separately and vary wildly; theme purchases are one-off. If you sync marketplace orders, the first 50 a month are free and 1% up to $99 a month after that on every plan. Add those to the per-order cost if you use them." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Seller Margin Hub home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="30" height="30" rx="8" fill="#0f7a5f"></rect>
+        <path d="M9 22V10h3.1l3.9 6.4L19.9 10H23v12h-3v-6.8L16.9 21h-1.8L12 15.2V22H9Z" fill="#fff"></path>
+      </svg>
+      <span class="brand-text">Seller Margin <b>Hub</b></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="etsy-fee-calculator.html">Etsy fees</a>
+      <a href="kdp-royalty-calculator.html">KDP royalty</a>
+      <a href="shopify-fee-calculator.html" aria-current="page">Shopify fees</a>
+      <a href="tiktok-shop-fee-calculator.html">TikTok Shop fees</a>
+      <a href="index.html#pod">POD margin</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <a class="header-cta" href="./">All calculators</a>
+  </div>
+</header>
+<nav class="crumbs" aria-label="Breadcrumb">
+  <div class="wrap">
+    <ol>
+      <li><a href="./">Seller Margin Hub</a></li>
+      <li><span aria-current="page">Shopify fee calculator</span></li>
+    </ol>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="hero hero-sm">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Shopify · verified 10 December 2026</p>
+      <h1>Shopify Fee Calculator</h1>
+      <p class="hero-sub">
+        Card fees, the 30¢ per-order charge, third-party gateway costs and your subscription — all turned into profit per order and profit per month for every Shopify plan.
+      </p>
+      <ul class="hero-points">
+        <li>Plan-by-plan comparison</li>
+        <li>Third-party gateway modelled</li>
+        <li>Subscription per order</li>
+      </ul>
+      <p class="hero-note">Plan prices and card rates were checked on shopify.com/pricing on 10 December 2026 (US, USD).</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" data-ad-slot="leaderboard-top" aria-hidden="true" style="margin-top:22px">
+      <span>Advertisement</span>
+    </div>
+  </div>
+
+  <section class="tool tool--page" id="calculator">
+    <div class="wrap">
+      <header class="tool-head">
+        <h2>What one Shopify order really costs</h2>
+        <p>
+          Shopify has no marketplace commission — your costs are card processing, the subscription and whatever the product and
+          postage cost you. The plan you choose changes the first two.
+        </p>
+      </header>
+
+      <div class="tool-grid">
+        <form class="card form" id="shopify-form" autocomplete="off" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="shopify-plan">Plan</label>
+              <select id="shopify-plan" name="plan">
+                <option value="basic" selected>Basic — $39/mo</option>
+                <option value="grow">Grow — $105/mo</option>
+                <option value="advanced">Advanced — $399/mo</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="shopify-billing">Billing</label>
+              <select id="shopify-billing" name="billing">
+                <option value="monthly" selected>Monthly</option>
+                <option value="yearly">Yearly (cheaper)</option>
+              </select>
+              <p class="hint">Yearly billing is $29 / $89 / $359 a month.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="shopify-method">Payment provider</label>
+            <select id="shopify-method" name="method">
+              <option value="shopify-standard" selected>Shopify Payments — standard card</option>
+              <option value="shopify-premium">Shopify Payments — premium card</option>
+              <option value="shopify-international">Shopify Payments — international card (+1%)</option>
+              <option value="third-party">Third-party gateway (Stripe, PayPal…)</option>
+            </select>
+          </div>
+
+          <div class="field-row" data-gateway hidden>
+            <div class="field">
+              <label for="shopify-gateway-rate">Gateway rate (%)</label>
+              <div class="input-suffix"><input id="shopify-gateway-rate" name="gatewayRate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="2.9" /><span>%</span></div>
+              <p class="hint">What Stripe, PayPal or your bank charges.</p>
+            </div>
+            <div class="field">
+              <label for="shopify-gateway-fixed">Gateway fixed fee</label>
+              <div class="input-money"><span>$</span><input id="shopify-gateway-fixed" name="gatewayFixed" type="number" inputmode="decimal" min="0" step="0.01" value="0.30" /></div>
+              <p class="hint">Shopify still charges its own third-party fee on top.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="shopify-price">Item price (USD)</label>
+              <div class="input-money"><span>$</span><input id="shopify-price" name="price" type="number" inputmode="decimal" min="0" step="0.01" value="45.00" /></div>
+            </div>
+            <div class="field">
+              <label for="shopify-shipping">Shipping charged to buyer</label>
+              <div class="input-money"><span>$</span><input id="shopify-shipping" name="shipping" type="number" inputmode="decimal" min="0" step="0.01" value="6.00" /></div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="shopify-cogs">Product cost (COGS)</label>
+              <div class="input-money"><span>$</span><input id="shopify-cogs" name="cogs" type="number" inputmode="decimal" min="0" step="0.01" value="15.00" /></div>
+            </div>
+            <div class="field">
+              <label for="shopify-shipcost">Shipping you pay</label>
+              <div class="input-money"><span>$</span><input id="shopify-shipcost" name="shippingCost" type="number" inputmode="decimal" min="0" step="0.01" value="7.00" /></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="shopify-orders">Orders per month</label>
+            <input id="shopify-orders" name="orders" type="number" inputmode="numeric" min="0" step="1" value="100" />
+            <p class="hint">Used to spread the subscription across orders.</p>
+          </div>
+
+          <p class="form-note">
+            US store, USD. Card fees are charged on the order total including shipping and tax, so a tax-inclusive order costs a
+            few cents more. App subscriptions, themes and Shopify Tax (0.35%) are not included.
+          </p>
+        </form>
+
+        <aside class="card result" aria-live="polite" aria-atomic="true">
+          <div class="result-hero">
+            <span class="result-label">Net profit per order</span>
+            <strong class="result-value" id="shopify-net">$0.00</strong>
+            <span class="result-sub" id="shopify-margin">—</span>
+          </div>
+
+          <div class="bar" id="shopify-bar" aria-hidden="true">
+            <span class="seg seg-fees" data-seg="fees"></span>
+            <span class="seg seg-cost" data-seg="cost"></span>
+            <span class="seg seg-profit" data-seg="profit"></span>
+          </div>
+          <div class="legend">
+            <span><i class="dot dot-fees"></i>Fees</span>
+            <span><i class="dot dot-cost"></i>Costs</span>
+            <span><i class="dot dot-profit"></i>Profit</span>
+          </div>
+
+          <dl class="rows">
+            <div><dt>Buyer pays (with shipping)</dt><dd id="shopify-total">$0.00</dd></div>
+            <div id="shopify-processing-row"><dt>Card processing <small id="shopify-rate-label">—</small></dt><dd id="shopify-processing">$0.00</dd></div>
+            <div id="shopify-tpfee-row"><dt>Shopify third-party fee</dt><dd id="shopify-tpfee">$0.00</dd></div>
+            <div id="shopify-gateway-row"><dt>Gateway fee</dt><dd id="shopify-gateway">$0.00</dd></div>
+            <div class="row-total"><dt>Total fees</dt><dd id="shopify-total-fees">$0.00</dd></div>
+            <div><dt>Product cost</dt><dd id="shopify-cogs-out">$0.00</dd></div>
+            <div><dt>Shipping you pay</dt><dd id="shopify-shipcost-out">$0.00</dd></div>
+            <div class="row-strong"><dt>Net profit</dt><dd id="shopify-net-2">$0.00</dd></div>
+          </dl>
+
+          <div class="kpis">
+            <div class="kpi">
+              <span class="kpi-label">Margin on item price</span>
+              <strong id="shopify-kpi-margin">—</strong>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Fees as % of order</span>
+              <strong id="shopify-kpi-fee">—</strong>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Break-even price</span>
+              <strong id="shopify-kpi-breakeven">—</strong>
+            </div>
+          </div>
+
+          <p class="projection" id="shopify-sub-line" hidden>—</p>
+          <button class="btn btn-copy" type="button" id="shopify-copy" data-copy="shopify">Copy results</button>
+          <p class="result-note" id="shopify-note"></p>
+        </aside>
+      </div>
+
+      <details class="explain">
+        <summary>How the Shopify cost calculation works</summary>
+        <p>
+          With Shopify Payments, the per-order cost is <strong>card rate × order total + 30¢</strong> — nothing else. With a
+          third-party gateway, Shopify charges its <strong>third-party transaction fee</strong> (2% on Basic, 1% on Grow, 0.6%
+          on Advanced) on the order total, and the gateway charges its own rate and fixed fee on top.
+        </p>
+        <p>
+          Profit = order total − fees − product cost − postage. The monthly view subtracts the subscription from
+          profit × orders, and the comparison table applies every plan’s card rate and subscription to the same order so you
+          can see whether the upgrade pays for itself at your volume.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="compare">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>The same order on Basic, Grow and Advanced</h2>
+        <p>Every plan’s card rate and subscription applied to the order above — update any field and this table follows.</p>
+      </header>
+
+      <div class="table-wrap">
+        <table class="rates cost-table">
+          <thead>
+            <tr>
+              <th scope="col">Plan</th>
+              <th scope="col">Card rate</th>
+              <th scope="col" class="num">Fees per order</th>
+              <th scope="col" class="num">Profit per order</th>
+              <th scope="col" class="num">Subscription per order</th>
+              <th scope="col" class="num">Monthly profit</th>
+            </tr>
+          </thead>
+          <tbody id="shopify-compare-body">
+            <tr><td colspan="6">Enter an order to compare plans.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fineprint">
+        Subscription per order = plan price ÷ orders per month. The best plan here is the one that leaves the most monthly
+        profit at your volume, not the one with the lowest card rate.
+      </p>
+    </div>
+  </section>
+
+  <section class="section alt" id="plans">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>Shopify plan prices and card rates (US)</h2>
+        <p>Verified on shopify.com/pricing on 10 December 2026. Prices are per month for the US, in USD.</p>
+      </header>
+
+      <div class="table-wrap">
+        <table class="rates cost-table">
+          <thead>
+            <tr><th scope="col">Plan</th><th scope="col">Monthly billing</th><th scope="col">Yearly billing</th><th scope="col">Standard card</th><th scope="col">Premium card</th><th scope="col">Third-party fee</th></tr>
+          </thead>
+          <tbody>
+        <tr><th scope="row"><strong>Basic</strong></th><td class="num">$39.00 /mo</td><td class="num">$29.00 /mo</td><td class="num">2.9% + 30¢</td><td class="num">3.5% + 30¢</td><td class="num">2.0%</td></tr>
+        <tr><th scope="row"><strong>Grow</strong></th><td class="num">$105.00 /mo</td><td class="num">$89.00 /mo</td><td class="num">2.7% + 30¢</td><td class="num">3.3% + 30¢</td><td class="num">1.0%</td></tr>
+        <tr><th scope="row"><strong>Advanced</strong></th><td class="num">$399.00 /mo</td><td class="num">$359.00 /mo</td><td class="num">2.5% + 30¢</td><td class="num">3.1% + 30¢</td><td class="num">0.6%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fineprint">
+        Third-party transaction fees apply only when you do not use Shopify Payments — for example when you take payment through
+        Stripe, PayPal or a local provider. International cards add 1% to the Shopify Payments rate.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="examples">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>One product, three plans, 100 orders a month</h2>
+        <p>A $45 product with $6 shipping, $15 cost and $7 postage. The card rate moves the fee; the subscription moves the month.</p>
+      </header>
+      <div class="example-grid">
+        <article class="example">
+          <h3>Basic plan</h3>
+          <p class="example-sub">$45 product · $6 shipping · $15 cost · $7 postage</p>
+          <dl>
+            <div><dt>Buyer pays</dt><dd>$51.00</dd></div>
+            <div><dt>Card fees</dt><dd>$1.78</dd></div>
+            <div><dt>Product + postage</dt><dd>$22.00</dd></div>
+            <div><dt>Profit per order</dt><dd class="best">$27.22</dd></div>
+            <div><dt>At 100 orders/mo</dt><dd>$2,683.10</dd></div>
+          </dl>
+        </article>
+        <article class="example">
+          <h3>Grow plan</h3>
+          <p class="example-sub">Same order and volume</p>
+          <dl>
+            <div><dt>Buyer pays</dt><dd>$51.00</dd></div>
+            <div><dt>Card fees</dt><dd>$1.68</dd></div>
+            <div><dt>Product + postage</dt><dd>$22.00</dd></div>
+            <div><dt>Profit per order</dt><dd class="best">$27.32</dd></div>
+            <div><dt>At 100 orders/mo</dt><dd>$2,627.30</dd></div>
+          </dl>
+        </article>
+        <article class="example">
+          <h3>Advanced plan</h3>
+          <p class="example-sub">Same order and volume</p>
+          <dl>
+            <div><dt>Buyer pays</dt><dd>$51.00</dd></div>
+            <div><dt>Card fees</dt><dd>$1.58</dd></div>
+            <div><dt>Product + postage</dt><dd>$22.00</dd></div>
+            <div><dt>Profit per order</dt><dd class="best">$27.42</dd></div>
+            <div><dt>At 100 orders/mo</dt><dd>$2,343.50</dd></div>
+          </dl>
+        </article>
+      </div>
+      <p class="fineprint">
+        At 100 orders a month the extra 0.2 points of card rate on Grow saves $10.20 a
+        month and costs $66.00 in subscription — the plan only wins once your volume is far higher, or when the
+        other Grow features (staff accounts, shipping rates) are worth paying for on their own.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap narrow">
+      <header class="section-head">
+        <h2>Shopify fee questions, answered</h2>
+        <p>What the card rates, plans and gateways actually cost you.</p>
+      </header>
+
+      <div class="faq">
+        <details>
+          <summary>What does Shopify charge per sale?</summary>
+          <p>On the Basic plan, Shopify Payments charges 2.9% + 30¢ per online card order; Grow is 2.7% + 30¢ and Advanced is 2.5% + 30¢. If you use a third-party payment provider instead of Shopify Payments, Shopify adds a third-party transaction fee of 2%, 1% or 0.6% depending on the plan. There is no commission on sales the way Etsy or Amazon charges one.</p>
+        </details>
+        <details>
+          <summary>Shopify Payments or a third-party gateway — which is cheaper?</summary>
+          <p>Almost always Shopify Payments. On Basic, a $50 order costs 2.9% + 30¢ = $1.75 with Shopify Payments. Through Stripe or PayPal you pay the gateway its own rate (often ~2.9% + 30¢) plus Shopify's 2% third-party fee, which makes the total closer to 4.9% + 60¢ — about $2.75 on the same order. Switch the payment option in the calculator to see both.</p>
+        </details>
+        <details>
+          <summary>When does upgrading from Basic to Grow pay off?</summary>
+          <p>When the card-rate saving beats the subscription increase. Basic to Grow adds $66 a month on monthly billing but cuts the card rate by 0.2 percentage points: at 2.9% vs 2.7%, you need $33,000 of monthly online card sales for the fee saving to cover the difference. The comparison table under the calculator does this arithmetic with your own numbers.</p>
+        </details>
+        <details>
+          <summary>Are there per-transaction limits or extra fees I should model?</summary>
+          <p>Card rates apply to the order total including shipping and tax. International cards add 1% on Shopify Payments, premium cards are charged a higher rate (3.5% on Basic), and currency conversion has its own cost if you sell in several currencies. Shopify Tax costs 0.35% of taxed sales after the introductory period. None of those are in the subscription price.</p>
+        </details>
+        <details>
+          <summary>Does Shopify take a cut of my sales like a marketplace?</summary>
+          <p>No. Shopify is software you rent: you pay the subscription plus payment processing. That is why a 20% margin product is viable on Shopify and marginal on Etsy — but you have to bring the traffic yourself, which is what ad spend in the POD calculator is for.</p>
+        </details>
+        <details>
+          <summary>How do I work out profit per order?</summary>
+          <p>Buyer pays (item + shipping) − card fees − third-party fees − product cost − postage = profit. This calculator does exactly that and also spreads the monthly subscription across your order volume, because a $39 plan and a $399 plan change the effective cost of every order.</p>
+        </details>
+        <details>
+          <summary>Why is the premium card rate higher?</summary>
+          <p>Premium consumer cards (and some business cards) cost more to process. Shopify charges 3.5% + 30¢ on Basic, 3.3% on Grow and 3.1% on Advanced for them. A store whose customers pay with rewards cards can see its blended rate above the advertised one, so model a share of orders at the premium rate if that describes your audience.</p>
+        </details>
+        <details>
+          <summary>Do in-person and POS sales cost the same?</summary>
+          <p>No. In-person card rates are much lower (2.6% + 10¢ on Basic) because the card is present. POS Pro adds $89 a month per location. This calculator models online orders only.</p>
+        </details>
+        <details>
+          <summary>Is the Shopify subscription deductible, and how do I treat it in unit economics?</summary>
+          <p>It is an ordinary business expense in most jurisdictions (not tax advice). For pricing, the useful view is the subscription per order: $39 a month over 150 orders is $0.26 an order, while over 15 orders it is $2.60 — which is where a beginner store quietly loses its margin.</p>
+        </details>
+        <details>
+          <summary>What about apps, themes and Shopify Fees for marketplaces?</summary>
+          <p>Apps are billed separately and vary wildly; theme purchases are one-off. If you sync marketplace orders, the first 50 a month are free and 1% up to $99 a month after that on every plan. Add those to the per-order cost if you use them.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section alt" id="more">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>More free calculators</h2>
+        <p>Every calculator runs in your browser, free, with no sign-up.</p>
+      </header>
+      <div class="cards link-cards">
+        <a class="res-card" href="etsy-fee-calculator.html">
+          <span class="res-tag">Etsy</span>
+          <h3>Etsy fee calculator</h3>
+          <p>Listing, 6.5% transaction, 3% + $0.25 processing and Offsite Ads, itemized per order.</p>
+          <span class="res-link">Open calculator →</span>
+        </a>
+        <a class="res-card" href="kdp-royalty-calculator.html">
+          <span class="res-tag">Amazon KDP</span>
+          <h3>KDP royalty calculator</h3>
+          <p>Paperback printing cost and the 50% or 60% royalty band, with a full printing-cost table.</p>
+          <span class="res-link">Open calculator →</span>
+        </a>
+        <a class="res-card" href="tiktok-shop-fee-calculator.html">
+          <span class="res-tag">TikTok Shop</span>
+          <h3>TikTok Shop fee calculator</h3>
+          <p>Referral fee, affiliate commission and what is left after fulfilment.</p>
+          <span class="res-link">Open calculator →</span>
+        </a>
+        <a class="res-card" href="index.html#pod">
+          <span class="res-tag">Print on demand</span>
+          <h3>POD margin &amp; ROAS calculator</h3>
+          <p>Contribution per order and the break-even ROAS your ads have to beat.</p>
+          <span class="res-link">Open calculator →</span>
+        </a>
+        <a class="res-card" href="index.html">
+          <span class="res-tag">Hub</span>
+          <h3>All calculators</h3>
+          <p>The overview page: every tool, the fee sources table and the seller FAQ.</p>
+          <span class="res-link">Open calculator →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" data-ad-slot="footer" aria-hidden="true">
+      <span>Advertisement</span>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <a class="brand brand-footer" href="./">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="#ffffff" opacity="0.14"></rect>
+          <path d="M9 22V10h3.1l3.9 6.4L19.9 10H23v12h-3v-6.8L16.9 21h-1.8L12 15.2V22H9Z" fill="#ffffff"></path>
+        </svg>
+        <span class="brand-text">Seller Margin Hub</span>
+      </a>
+      <p class="footer-note">Free profit calculators for people who sell things online.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="etsy-fee-calculator.html">Etsy fees</a>
+      <a href="kdp-royalty-calculator.html">KDP royalty</a>
+      <a href="shopify-fee-calculator.html">Shopify fees</a>
+      <a href="tiktok-shop-fee-calculator.html">TikTok Shop fees</a>
+      <a href="index.html#pod">POD margin</a>
+      <a href="index.html#sources">Fee sources</a>
+    </nav>
+  </div>
+  <div class="wrap footer-legal">
+    <p>
+      Independent tool. Not affiliated with, endorsed by, or sponsored by Etsy, Inc.,
+      Amazon.com, Inc., Shopify Inc. or TikTok. Rates are estimates based on published fee
+      schedules and may change.
+    </p>
+    <p>© <span id="year">2026</span> Seller Margin Hub</p>
+  </div>
+</footer>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

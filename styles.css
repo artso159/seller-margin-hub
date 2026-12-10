@@ -197,6 +197,9 @@ img, svg { max-width: 100%; }
 .tool-head { max-width: 720px; margin-bottom: 26px; }
 .tool-head h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 700; margin-bottom: 10px; }
 .tool-head p { color: var(--muted); font-size: 1rem; }
+.tool-more { margin-top: 10px; font-size: .9rem; font-weight: 600; }
+.tool-more a { text-decoration: none; }
+.tool-more a:hover { text-decoration: underline; }
 
 .tool-grid {
   display: grid;
@@ -216,6 +219,7 @@ img, svg { max-width: 100%; }
 
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .field-row + .field-row, .field-row + .check, .check + .field-row,
+.field-row + .field, .field + .field-row,
 .fieldset, .form-note, .presets { margin-top: 18px; }
 
 .field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
@@ -491,12 +495,71 @@ input[type="number"]:invalid { border-color: #e0b4b0; }
 }
 .footer-legal p { max-width: 680px; }
 
+/* ------------------------------------------------- breadcrumbs & pills */
+
+.crumbs { background: #fff; border-bottom: 1px solid var(--line); }
+.crumbs ol {
+  list-style: none; margin: 0; padding: 12px 0; display: flex; flex-wrap: wrap;
+  gap: 6px; font-size: .8rem; color: var(--muted-2);
+}
+.crumbs li { display: flex; align-items: center; gap: 6px; }
+.crumbs li + li::before { content: "›"; color: #b8c0cf; }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--brand-600); text-decoration: underline; }
+.crumbs [aria-current] { color: var(--ink-2); font-weight: 600; }
+
+.pill {
+  display: inline-block; font-size: .62rem; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--muted); background: #eef1f6;
+  border-radius: 999px; padding: 2px 7px; vertical-align: 2px; margin-left: 4px;
+}
+.pill-best { color: var(--brand-600); background: var(--brand-soft); }
+
+/* ------------------------------------------------------ tool sub-pages */
+
+.hero-sm { padding: 40px 0 36px; }
+.hero-sm h1 { font-size: clamp(1.85rem, 3.8vw, 2.7rem); margin-bottom: 14px; }
+.hero-sm .hero-sub { max-width: 680px; }
+
+.tool--page { padding-top: 34px; }
+.tool--page .tool-head { max-width: 780px; }
+
+.section-head h2 + p { margin-top: 0; }
+.lede { font-size: 1.02rem; color: var(--muted); max-width: 760px; }
+.lede + .lede { margin-top: 12px; }
+
+/* worked examples + plan tables share the rate table styling */
+.rates tr.is-current th, .rates tr.is-current td { background: #f2faf6; }
+.rates td.num, .rates th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rates caption { caption-side: bottom; text-align: left; font-size: .78rem; color: var(--muted-2); padding: 10px 18px 4px; }
+.table-scroll-hint { display: none; }
+
+.example-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.example {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 20px; box-shadow: var(--shadow-sm);
+}
+.example h3 { font-size: .98rem; margin-bottom: 4px; }
+.example .example-sub { font-size: .78rem; color: var(--muted-2); margin-bottom: 12px; }
+.example dl { margin: 0; font-size: .88rem; }
+.example dl > div { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--line-2); }
+.example dl > div:last-child { border-bottom: 0; }
+.example dt { color: var(--muted); }
+.example dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; }
+.example .best { color: var(--brand-600); }
+
+.link-cards .res-card { gap: 4px; }
+.link-cards .res-link { margin-top: 6px; }
+
 /* ------------------------------------------------------------ responsive */
 
 @media (max-width: 980px) {
   .tool-grid { grid-template-columns: minmax(0, 1fr); }
   .result { position: static; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .example-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-nav { gap: 18px; }
+  .site-nav a { font-size: .87rem; }
 }
 
 @media (max-width: 760px) {
@@ -518,6 +581,7 @@ input[type="number"]:invalid { border-color: #e0b4b0; }
   .kpis { grid-template-columns: minmax(0, 1fr); }
   .kpi { flex-direction: row; align-items: baseline; justify-content: space-between; }
   .cards { grid-template-columns: minmax(0, 1fr); }
+  .example-grid { grid-template-columns: minmax(0, 1fr); }
   .section { padding: 40px 0; }
   .hero-points { gap: 8px 18px; font-size: .86rem; }
   .ad-slot { min-height: 62px; }
